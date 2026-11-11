@@ -178,13 +178,13 @@ private constructor(
     fun reconcilable(): Boolean = reconcilable.getRequired("reconcilable")
 
     /**
-     * The ID of the reconciliation group this line item belongs to, otherwise `null`.
+     * The ID of the reconciliation group this line item belongs to.
      *
-     * @throws ModernTreasuryInvalidDataException if the JSON field has an unexpected type (e.g. if
-     *   the server responded with an unexpected value).
+     * @throws ModernTreasuryInvalidDataException if the JSON field has an unexpected type or is
+     *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
      */
-    fun reconciliationGroupId(): String? =
-        reconciliationGroupId.getNullable("reconciliation_group_id")
+    fun reconciliationGroupId(): String =
+        reconciliationGroupId.getRequired("reconciliation_group_id")
 
     /**
      * If a matching object exists in Modern Treasury, the ID will be populated here, otherwise
@@ -581,9 +581,9 @@ private constructor(
             this.reconcilable = reconcilable
         }
 
-        /** The ID of the reconciliation group this line item belongs to, otherwise `null`. */
-        fun reconciliationGroupId(reconciliationGroupId: String?) =
-            reconciliationGroupId(JsonField.ofNullable(reconciliationGroupId))
+        /** The ID of the reconciliation group this line item belongs to. */
+        fun reconciliationGroupId(reconciliationGroupId: String) =
+            reconciliationGroupId(JsonField.of(reconciliationGroupId))
 
         /**
          * Sets [Builder.reconciliationGroupId] to an arbitrary JSON value.
