@@ -602,6 +602,10 @@ private constructor(
 
             val WIRE = of("wire")
 
+            val CHECK = of("check")
+
+            val CARD = of("card")
+
             fun of(value: String) = PaymentType(JsonField.of(value))
         }
 
@@ -609,6 +613,8 @@ private constructor(
         enum class Known {
             ACH,
             WIRE,
+            CHECK,
+            CARD,
         }
 
         /**
@@ -623,6 +629,8 @@ private constructor(
         enum class Value {
             ACH,
             WIRE,
+            CHECK,
+            CARD,
             /**
              * An enum member indicating that [PaymentType] was instantiated with an unknown value.
              */
@@ -640,6 +648,8 @@ private constructor(
             when (this) {
                 ACH -> Value.ACH
                 WIRE -> Value.WIRE
+                CHECK -> Value.CHECK
+                CARD -> Value.CARD
                 else -> Value._UNKNOWN
             }
 
@@ -656,6 +666,8 @@ private constructor(
             when (this) {
                 ACH -> Known.ACH
                 WIRE -> Known.WIRE
+                CHECK -> Known.CHECK
+                CARD -> Known.CARD
                 else -> throw ModernTreasuryInvalidDataException("Unknown PaymentType: $value")
             }
 
