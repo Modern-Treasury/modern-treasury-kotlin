@@ -3054,6 +3054,8 @@ private constructor(
 
                 companion object {
 
+                    val AGENT_AUTHORIZATION_LETTER = of("agent_authorization_letter")
+
                     val ARTICLES_OF_INCORPORATION = of("articles_of_incorporation")
 
                     val CERTIFICATE_OF_GOOD_STANDING = of("certificate_of_good_standing")
@@ -3073,6 +3075,7 @@ private constructor(
 
                 /** An enum containing [DocumentType]'s known values. */
                 enum class Known {
+                    AGENT_AUTHORIZATION_LETTER,
                     ARTICLES_OF_INCORPORATION,
                     CERTIFICATE_OF_GOOD_STANDING,
                     EIN_LETTER,
@@ -3093,6 +3096,7 @@ private constructor(
                  * - It was constructed with an arbitrary value using the [of] method.
                  */
                 enum class Value {
+                    AGENT_AUTHORIZATION_LETTER,
                     ARTICLES_OF_INCORPORATION,
                     CERTIFICATE_OF_GOOD_STANDING,
                     EIN_LETTER,
@@ -3116,6 +3120,7 @@ private constructor(
                  */
                 fun value(): Value =
                     when (this) {
+                        AGENT_AUTHORIZATION_LETTER -> Value.AGENT_AUTHORIZATION_LETTER
                         ARTICLES_OF_INCORPORATION -> Value.ARTICLES_OF_INCORPORATION
                         CERTIFICATE_OF_GOOD_STANDING -> Value.CERTIFICATE_OF_GOOD_STANDING
                         EIN_LETTER -> Value.EIN_LETTER
@@ -3137,6 +3142,7 @@ private constructor(
                  */
                 fun known(): Known =
                     when (this) {
+                        AGENT_AUTHORIZATION_LETTER -> Known.AGENT_AUTHORIZATION_LETTER
                         ARTICLES_OF_INCORPORATION -> Known.ARTICLES_OF_INCORPORATION
                         CERTIFICATE_OF_GOOD_STANDING -> Known.CERTIFICATE_OF_GOOD_STANDING
                         EIN_LETTER -> Known.EIN_LETTER
@@ -3395,6 +3401,8 @@ private constructor(
 
                 val CORPORATION = of("corporation")
 
+                val GOVERNMENT_ENTITY = of("government_entity")
+
                 val LLC = of("llc")
 
                 val NON_PROFIT = of("non_profit")
@@ -3411,6 +3419,7 @@ private constructor(
             /** An enum containing [LegalStructure]'s known values. */
             enum class Known {
                 CORPORATION,
+                GOVERNMENT_ENTITY,
                 LLC,
                 NON_PROFIT,
                 PARTNERSHIP,
@@ -3429,6 +3438,7 @@ private constructor(
              */
             enum class Value {
                 CORPORATION,
+                GOVERNMENT_ENTITY,
                 LLC,
                 NON_PROFIT,
                 PARTNERSHIP,
@@ -3451,6 +3461,7 @@ private constructor(
             fun value(): Value =
                 when (this) {
                     CORPORATION -> Value.CORPORATION
+                    GOVERNMENT_ENTITY -> Value.GOVERNMENT_ENTITY
                     LLC -> Value.LLC
                     NON_PROFIT -> Value.NON_PROFIT
                     PARTNERSHIP -> Value.PARTNERSHIP
@@ -3471,6 +3482,7 @@ private constructor(
             fun known(): Known =
                 when (this) {
                     CORPORATION -> Known.CORPORATION
+                    GOVERNMENT_ENTITY -> Known.GOVERNMENT_ENTITY
                     LLC -> Known.LLC
                     NON_PROFIT -> Known.NON_PROFIT
                     PARTNERSHIP -> Known.PARTNERSHIP
