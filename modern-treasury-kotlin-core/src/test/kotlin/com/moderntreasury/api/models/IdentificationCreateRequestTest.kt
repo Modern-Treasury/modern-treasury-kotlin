@@ -20,7 +20,7 @@ internal class IdentificationCreateRequestTest {
                     IdentificationCreateRequest.Document.builder()
                         .documentType(
                             IdentificationCreateRequest.Document.DocumentType
-                                .ARTICLES_OF_INCORPORATION
+                                .AGENT_AUTHORIZATION_LETTER
                         )
                         .fileData("file_data")
                         .filename("filename")
@@ -38,7 +38,7 @@ internal class IdentificationCreateRequestTest {
             .containsExactly(
                 IdentificationCreateRequest.Document.builder()
                     .documentType(
-                        IdentificationCreateRequest.Document.DocumentType.ARTICLES_OF_INCORPORATION
+                        IdentificationCreateRequest.Document.DocumentType.AGENT_AUTHORIZATION_LETTER
                     )
                     .fileData("file_data")
                     .filename("filename")
@@ -61,7 +61,7 @@ internal class IdentificationCreateRequestTest {
                     IdentificationCreateRequest.Document.builder()
                         .documentType(
                             IdentificationCreateRequest.Document.DocumentType
-                                .ARTICLES_OF_INCORPORATION
+                                .AGENT_AUTHORIZATION_LETTER
                         )
                         .fileData("file_data")
                         .filename("filename")
