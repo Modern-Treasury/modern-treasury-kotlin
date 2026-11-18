@@ -185,7 +185,7 @@ internal class CounterpartyServiceTest {
                                     .documentType(
                                         CounterpartyCreateParams.LegalEntityCreateRequest.Document
                                             .DocumentType
-                                            .ARTICLES_OF_INCORPORATION
+                                            .AGENT_AUTHORIZATION_LETTER
                                     )
                                     .fileData("file_data")
                                     .filename("filename")
@@ -204,7 +204,7 @@ internal class CounterpartyServiceTest {
                                         IdentificationCreateRequest.Document.builder()
                                             .documentType(
                                                 IdentificationCreateRequest.Document.DocumentType
-                                                    .ARTICLES_OF_INCORPORATION
+                                                    .AGENT_AUTHORIZATION_LETTER
                                             )
                                             .fileData("file_data")
                                             .filename("filename")
@@ -296,7 +296,7 @@ internal class CounterpartyServiceTest {
                                                 ChildLegalEntityCreate.Document.builder()
                                                     .documentType(
                                                         ChildLegalEntityCreate.Document.DocumentType
-                                                            .ARTICLES_OF_INCORPORATION
+                                                            .AGENT_AUTHORIZATION_LETTER
                                                     )
                                                     .fileData("file_data")
                                                     .filename("filename")
@@ -319,7 +319,7 @@ internal class CounterpartyServiceTest {
                                                             .documentType(
                                                                 IdentificationCreateRequest.Document
                                                                     .DocumentType
-                                                                    .ARTICLES_OF_INCORPORATION
+                                                                    .AGENT_AUTHORIZATION_LETTER
                                                             )
                                                             .fileData("file_data")
                                                             .filename("filename")
