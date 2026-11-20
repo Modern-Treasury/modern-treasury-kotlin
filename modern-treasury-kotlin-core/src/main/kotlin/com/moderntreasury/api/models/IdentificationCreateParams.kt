@@ -964,6 +964,8 @@ private constructor(
 
             val BJ_IFU = of("bj_ifu")
 
+            val BM_CRN = of("bm_crn")
+
             val BO_NIT = of("bo_nit")
 
             val BR_CNPJ = of("br_cnpj")
@@ -1050,6 +1052,8 @@ private constructor(
 
             val FR_VAT = of("fr_vat")
 
+            val GA_NIF = of("ga_nif")
+
             val GB_NINO = of("gb_nino")
 
             val GB_UTR = of("gb_utr")
@@ -1079,6 +1083,8 @@ private constructor(
             val GL_GER = of("gl_ger")
 
             val GM_TIN = of("gm_tin")
+
+            val GR_AFM = of("gr_afm")
 
             val GR_VAT = of("gr_vat")
 
@@ -1146,6 +1152,8 @@ private constructor(
 
             val KW_CID = of("kw_cid")
 
+            val KY_CRN = of("ky_crn")
+
             val KZ_BIN = of("kz_bin")
 
             val KZ_IIN = of("kz_iin")
@@ -1157,6 +1165,8 @@ private constructor(
             val LI_PEID = of("li_peid")
 
             val LK_TIN = of("lk_tin")
+
+            val LR_TIN = of("lr_tin")
 
             val LS_TIN = of("ls_tin")
 
@@ -1172,6 +1182,8 @@ private constructor(
 
             val LV_RN = of("lv_rn")
 
+            val MA_ICE = of("ma_ice")
+
             val MD_IDNP = of("md_idnp")
 
             val ME_JMBG = of("me_jmbg")
@@ -1181,6 +1193,8 @@ private constructor(
             val MG_NIF = of("mg_nif")
 
             val MH_SSN = of("mh_ssn")
+
+            val ML_NIF = of("ml_nif")
 
             val MO_BIR = of("mo_bir")
 
@@ -1195,6 +1209,8 @@ private constructor(
             val MT_VAT = of("mt_vat")
 
             val MU_TAN = of("mu_tan")
+
+            val MV_TIN = of("mv_tin")
 
             val MW_TPIN = of("mw_tpin")
 
@@ -1215,6 +1231,8 @@ private constructor(
             val NA_TIN = of("na_tin")
 
             val NATIONAL_ID = of("national_id")
+
+            val NG_TIN = of("ng_tin")
 
             val NL_BSN = of("nl_bsn")
 
@@ -1246,6 +1264,10 @@ private constructor(
 
             val PH_TIN = of("ph_tin")
 
+            val PK_CNIC = of("pk_cnic")
+
+            val PK_NTN = of("pk_ntn")
+
             val PL_NIP = of("pl_nip")
 
             val PL_PESEL = of("pl_pesel")
@@ -1253,6 +1275,8 @@ private constructor(
             val PT_NIF = of("pt_nif")
 
             val PY_RUC = of("py_ruc")
+
+            val QA_QFC_TIN = of("qa_qfc_tin")
 
             val QA_QID = of("qa_qid")
 
@@ -1262,11 +1286,17 @@ private constructor(
 
             val RO_CUI = of("ro_cui")
 
+            val RS_JMBG = of("rs_jmbg")
+
+            val RS_PIB = of("rs_pib")
+
             val RW_TIN = of("rw_tin")
 
             val SA_TIN = of("sa_tin")
 
             val SA_VAT = of("sa_vat")
+
+            val SC_TIN = of("sc_tin")
 
             val SE_ORGNR = of("se_orgnr")
 
@@ -1289,6 +1319,8 @@ private constructor(
             val SL_TIN = of("sl_tin")
 
             val SM_SSI = of("sm_ssi")
+
+            val SN_NINEA = of("sn_ninea")
 
             val SZ_TIN = of("sz_tin")
 
@@ -1324,7 +1356,11 @@ private constructor(
 
             val UZ_PIN = of("uz_pin")
 
+            val VG_CRN = of("vg_crn")
+
             val VN_TIN = of("vn_tin")
+
+            val XK_FN = of("xk_fn")
 
             val ZA_TRN = of("za_trn")
 
@@ -1363,6 +1399,7 @@ private constructor(
             BH_CPR,
             BH_VAT,
             BJ_IFU,
+            BM_CRN,
             BO_NIT,
             BR_CNPJ,
             BR_CPF,
@@ -1406,6 +1443,7 @@ private constructor(
             FR_NIF,
             FR_SIREN,
             FR_VAT,
+            GA_NIF,
             GB_NINO,
             GB_UTR,
             GB_VAT,
@@ -1421,6 +1459,7 @@ private constructor(
             GL_CPR,
             GL_GER,
             GM_TIN,
+            GR_AFM,
             GR_VAT,
             GT_NIT,
             HK_BRN,
@@ -1454,12 +1493,14 @@ private constructor(
             KR_CRN,
             KR_RRN,
             KW_CID,
+            KY_CRN,
             KZ_BIN,
             KZ_IIN,
             LA_TIN,
             LC_TIN,
             LI_PEID,
             LK_TIN,
+            LR_TIN,
             LS_TIN,
             LT_AK,
             LT_JAK,
@@ -1467,11 +1508,13 @@ private constructor(
             LU_VAT,
             LV_PK,
             LV_RN,
+            MA_ICE,
             MD_IDNP,
             ME_JMBG,
             ME_PIB,
             MG_NIF,
             MH_SSN,
+            ML_NIF,
             MO_BIR,
             MO_TIN_B,
             MO_TIN_I,
@@ -1479,6 +1522,7 @@ private constructor(
             MT_TIN,
             MT_VAT,
             MU_TAN,
+            MV_TIN,
             MW_TPIN,
             MX_CURP,
             MX_INE,
@@ -1489,6 +1533,7 @@ private constructor(
             MZ_NUIT,
             NA_TIN,
             NATIONAL_ID,
+            NG_TIN,
             NL_BSN,
             NL_BTW,
             NL_RSIN,
@@ -1504,17 +1549,23 @@ private constructor(
             PE_RUC,
             PG_TIN,
             PH_TIN,
+            PK_CNIC,
+            PK_NTN,
             PL_NIP,
             PL_PESEL,
             PT_NIF,
             PY_RUC,
+            QA_QFC_TIN,
             QA_QID,
             QA_TIN,
             RO_CNP,
             RO_CUI,
+            RS_JMBG,
+            RS_PIB,
             RW_TIN,
             SA_TIN,
             SA_VAT,
+            SC_TIN,
             SE_ORGNR,
             SE_PNMR,
             SG_FIN,
@@ -1526,6 +1577,7 @@ private constructor(
             SK_RC,
             SL_TIN,
             SM_SSI,
+            SN_NINEA,
             SZ_TIN,
             TG_NIF,
             TH_JID,
@@ -1543,7 +1595,9 @@ private constructor(
             UY_RUT,
             UZ_INN,
             UZ_PIN,
+            VG_CRN,
             VN_TIN,
+            XK_FN,
             ZA_TRN,
             ZA_VAT,
             ZM_TPIN,
@@ -1585,6 +1639,7 @@ private constructor(
             BH_CPR,
             BH_VAT,
             BJ_IFU,
+            BM_CRN,
             BO_NIT,
             BR_CNPJ,
             BR_CPF,
@@ -1628,6 +1683,7 @@ private constructor(
             FR_NIF,
             FR_SIREN,
             FR_VAT,
+            GA_NIF,
             GB_NINO,
             GB_UTR,
             GB_VAT,
@@ -1643,6 +1699,7 @@ private constructor(
             GL_CPR,
             GL_GER,
             GM_TIN,
+            GR_AFM,
             GR_VAT,
             GT_NIT,
             HK_BRN,
@@ -1676,12 +1733,14 @@ private constructor(
             KR_CRN,
             KR_RRN,
             KW_CID,
+            KY_CRN,
             KZ_BIN,
             KZ_IIN,
             LA_TIN,
             LC_TIN,
             LI_PEID,
             LK_TIN,
+            LR_TIN,
             LS_TIN,
             LT_AK,
             LT_JAK,
@@ -1689,11 +1748,13 @@ private constructor(
             LU_VAT,
             LV_PK,
             LV_RN,
+            MA_ICE,
             MD_IDNP,
             ME_JMBG,
             ME_PIB,
             MG_NIF,
             MH_SSN,
+            ML_NIF,
             MO_BIR,
             MO_TIN_B,
             MO_TIN_I,
@@ -1701,6 +1762,7 @@ private constructor(
             MT_TIN,
             MT_VAT,
             MU_TAN,
+            MV_TIN,
             MW_TPIN,
             MX_CURP,
             MX_INE,
@@ -1711,6 +1773,7 @@ private constructor(
             MZ_NUIT,
             NA_TIN,
             NATIONAL_ID,
+            NG_TIN,
             NL_BSN,
             NL_BTW,
             NL_RSIN,
@@ -1726,17 +1789,23 @@ private constructor(
             PE_RUC,
             PG_TIN,
             PH_TIN,
+            PK_CNIC,
+            PK_NTN,
             PL_NIP,
             PL_PESEL,
             PT_NIF,
             PY_RUC,
+            QA_QFC_TIN,
             QA_QID,
             QA_TIN,
             RO_CNP,
             RO_CUI,
+            RS_JMBG,
+            RS_PIB,
             RW_TIN,
             SA_TIN,
             SA_VAT,
+            SC_TIN,
             SE_ORGNR,
             SE_PNMR,
             SG_FIN,
@@ -1748,6 +1817,7 @@ private constructor(
             SK_RC,
             SL_TIN,
             SM_SSI,
+            SN_NINEA,
             SZ_TIN,
             TG_NIF,
             TH_JID,
@@ -1765,7 +1835,9 @@ private constructor(
             UY_RUT,
             UZ_INN,
             UZ_PIN,
+            VG_CRN,
             VN_TIN,
+            XK_FN,
             ZA_TRN,
             ZA_VAT,
             ZM_TPIN,
@@ -1808,6 +1880,7 @@ private constructor(
                 BH_CPR -> Value.BH_CPR
                 BH_VAT -> Value.BH_VAT
                 BJ_IFU -> Value.BJ_IFU
+                BM_CRN -> Value.BM_CRN
                 BO_NIT -> Value.BO_NIT
                 BR_CNPJ -> Value.BR_CNPJ
                 BR_CPF -> Value.BR_CPF
@@ -1851,6 +1924,7 @@ private constructor(
                 FR_NIF -> Value.FR_NIF
                 FR_SIREN -> Value.FR_SIREN
                 FR_VAT -> Value.FR_VAT
+                GA_NIF -> Value.GA_NIF
                 GB_NINO -> Value.GB_NINO
                 GB_UTR -> Value.GB_UTR
                 GB_VAT -> Value.GB_VAT
@@ -1866,6 +1940,7 @@ private constructor(
                 GL_CPR -> Value.GL_CPR
                 GL_GER -> Value.GL_GER
                 GM_TIN -> Value.GM_TIN
+                GR_AFM -> Value.GR_AFM
                 GR_VAT -> Value.GR_VAT
                 GT_NIT -> Value.GT_NIT
                 HK_BRN -> Value.HK_BRN
@@ -1899,12 +1974,14 @@ private constructor(
                 KR_CRN -> Value.KR_CRN
                 KR_RRN -> Value.KR_RRN
                 KW_CID -> Value.KW_CID
+                KY_CRN -> Value.KY_CRN
                 KZ_BIN -> Value.KZ_BIN
                 KZ_IIN -> Value.KZ_IIN
                 LA_TIN -> Value.LA_TIN
                 LC_TIN -> Value.LC_TIN
                 LI_PEID -> Value.LI_PEID
                 LK_TIN -> Value.LK_TIN
+                LR_TIN -> Value.LR_TIN
                 LS_TIN -> Value.LS_TIN
                 LT_AK -> Value.LT_AK
                 LT_JAK -> Value.LT_JAK
@@ -1912,11 +1989,13 @@ private constructor(
                 LU_VAT -> Value.LU_VAT
                 LV_PK -> Value.LV_PK
                 LV_RN -> Value.LV_RN
+                MA_ICE -> Value.MA_ICE
                 MD_IDNP -> Value.MD_IDNP
                 ME_JMBG -> Value.ME_JMBG
                 ME_PIB -> Value.ME_PIB
                 MG_NIF -> Value.MG_NIF
                 MH_SSN -> Value.MH_SSN
+                ML_NIF -> Value.ML_NIF
                 MO_BIR -> Value.MO_BIR
                 MO_TIN_B -> Value.MO_TIN_B
                 MO_TIN_I -> Value.MO_TIN_I
@@ -1924,6 +2003,7 @@ private constructor(
                 MT_TIN -> Value.MT_TIN
                 MT_VAT -> Value.MT_VAT
                 MU_TAN -> Value.MU_TAN
+                MV_TIN -> Value.MV_TIN
                 MW_TPIN -> Value.MW_TPIN
                 MX_CURP -> Value.MX_CURP
                 MX_INE -> Value.MX_INE
@@ -1934,6 +2014,7 @@ private constructor(
                 MZ_NUIT -> Value.MZ_NUIT
                 NA_TIN -> Value.NA_TIN
                 NATIONAL_ID -> Value.NATIONAL_ID
+                NG_TIN -> Value.NG_TIN
                 NL_BSN -> Value.NL_BSN
                 NL_BTW -> Value.NL_BTW
                 NL_RSIN -> Value.NL_RSIN
@@ -1949,17 +2030,23 @@ private constructor(
                 PE_RUC -> Value.PE_RUC
                 PG_TIN -> Value.PG_TIN
                 PH_TIN -> Value.PH_TIN
+                PK_CNIC -> Value.PK_CNIC
+                PK_NTN -> Value.PK_NTN
                 PL_NIP -> Value.PL_NIP
                 PL_PESEL -> Value.PL_PESEL
                 PT_NIF -> Value.PT_NIF
                 PY_RUC -> Value.PY_RUC
+                QA_QFC_TIN -> Value.QA_QFC_TIN
                 QA_QID -> Value.QA_QID
                 QA_TIN -> Value.QA_TIN
                 RO_CNP -> Value.RO_CNP
                 RO_CUI -> Value.RO_CUI
+                RS_JMBG -> Value.RS_JMBG
+                RS_PIB -> Value.RS_PIB
                 RW_TIN -> Value.RW_TIN
                 SA_TIN -> Value.SA_TIN
                 SA_VAT -> Value.SA_VAT
+                SC_TIN -> Value.SC_TIN
                 SE_ORGNR -> Value.SE_ORGNR
                 SE_PNMR -> Value.SE_PNMR
                 SG_FIN -> Value.SG_FIN
@@ -1971,6 +2058,7 @@ private constructor(
                 SK_RC -> Value.SK_RC
                 SL_TIN -> Value.SL_TIN
                 SM_SSI -> Value.SM_SSI
+                SN_NINEA -> Value.SN_NINEA
                 SZ_TIN -> Value.SZ_TIN
                 TG_NIF -> Value.TG_NIF
                 TH_JID -> Value.TH_JID
@@ -1988,7 +2076,9 @@ private constructor(
                 UY_RUT -> Value.UY_RUT
                 UZ_INN -> Value.UZ_INN
                 UZ_PIN -> Value.UZ_PIN
+                VG_CRN -> Value.VG_CRN
                 VN_TIN -> Value.VN_TIN
+                XK_FN -> Value.XK_FN
                 ZA_TRN -> Value.ZA_TRN
                 ZA_VAT -> Value.ZA_VAT
                 ZM_TPIN -> Value.ZM_TPIN
@@ -2032,6 +2122,7 @@ private constructor(
                 BH_CPR -> Known.BH_CPR
                 BH_VAT -> Known.BH_VAT
                 BJ_IFU -> Known.BJ_IFU
+                BM_CRN -> Known.BM_CRN
                 BO_NIT -> Known.BO_NIT
                 BR_CNPJ -> Known.BR_CNPJ
                 BR_CPF -> Known.BR_CPF
@@ -2075,6 +2166,7 @@ private constructor(
                 FR_NIF -> Known.FR_NIF
                 FR_SIREN -> Known.FR_SIREN
                 FR_VAT -> Known.FR_VAT
+                GA_NIF -> Known.GA_NIF
                 GB_NINO -> Known.GB_NINO
                 GB_UTR -> Known.GB_UTR
                 GB_VAT -> Known.GB_VAT
@@ -2090,6 +2182,7 @@ private constructor(
                 GL_CPR -> Known.GL_CPR
                 GL_GER -> Known.GL_GER
                 GM_TIN -> Known.GM_TIN
+                GR_AFM -> Known.GR_AFM
                 GR_VAT -> Known.GR_VAT
                 GT_NIT -> Known.GT_NIT
                 HK_BRN -> Known.HK_BRN
@@ -2123,12 +2216,14 @@ private constructor(
                 KR_CRN -> Known.KR_CRN
                 KR_RRN -> Known.KR_RRN
                 KW_CID -> Known.KW_CID
+                KY_CRN -> Known.KY_CRN
                 KZ_BIN -> Known.KZ_BIN
                 KZ_IIN -> Known.KZ_IIN
                 LA_TIN -> Known.LA_TIN
                 LC_TIN -> Known.LC_TIN
                 LI_PEID -> Known.LI_PEID
                 LK_TIN -> Known.LK_TIN
+                LR_TIN -> Known.LR_TIN
                 LS_TIN -> Known.LS_TIN
                 LT_AK -> Known.LT_AK
                 LT_JAK -> Known.LT_JAK
@@ -2136,11 +2231,13 @@ private constructor(
                 LU_VAT -> Known.LU_VAT
                 LV_PK -> Known.LV_PK
                 LV_RN -> Known.LV_RN
+                MA_ICE -> Known.MA_ICE
                 MD_IDNP -> Known.MD_IDNP
                 ME_JMBG -> Known.ME_JMBG
                 ME_PIB -> Known.ME_PIB
                 MG_NIF -> Known.MG_NIF
                 MH_SSN -> Known.MH_SSN
+                ML_NIF -> Known.ML_NIF
                 MO_BIR -> Known.MO_BIR
                 MO_TIN_B -> Known.MO_TIN_B
                 MO_TIN_I -> Known.MO_TIN_I
@@ -2148,6 +2245,7 @@ private constructor(
                 MT_TIN -> Known.MT_TIN
                 MT_VAT -> Known.MT_VAT
                 MU_TAN -> Known.MU_TAN
+                MV_TIN -> Known.MV_TIN
                 MW_TPIN -> Known.MW_TPIN
                 MX_CURP -> Known.MX_CURP
                 MX_INE -> Known.MX_INE
@@ -2158,6 +2256,7 @@ private constructor(
                 MZ_NUIT -> Known.MZ_NUIT
                 NA_TIN -> Known.NA_TIN
                 NATIONAL_ID -> Known.NATIONAL_ID
+                NG_TIN -> Known.NG_TIN
                 NL_BSN -> Known.NL_BSN
                 NL_BTW -> Known.NL_BTW
                 NL_RSIN -> Known.NL_RSIN
@@ -2173,17 +2272,23 @@ private constructor(
                 PE_RUC -> Known.PE_RUC
                 PG_TIN -> Known.PG_TIN
                 PH_TIN -> Known.PH_TIN
+                PK_CNIC -> Known.PK_CNIC
+                PK_NTN -> Known.PK_NTN
                 PL_NIP -> Known.PL_NIP
                 PL_PESEL -> Known.PL_PESEL
                 PT_NIF -> Known.PT_NIF
                 PY_RUC -> Known.PY_RUC
+                QA_QFC_TIN -> Known.QA_QFC_TIN
                 QA_QID -> Known.QA_QID
                 QA_TIN -> Known.QA_TIN
                 RO_CNP -> Known.RO_CNP
                 RO_CUI -> Known.RO_CUI
+                RS_JMBG -> Known.RS_JMBG
+                RS_PIB -> Known.RS_PIB
                 RW_TIN -> Known.RW_TIN
                 SA_TIN -> Known.SA_TIN
                 SA_VAT -> Known.SA_VAT
+                SC_TIN -> Known.SC_TIN
                 SE_ORGNR -> Known.SE_ORGNR
                 SE_PNMR -> Known.SE_PNMR
                 SG_FIN -> Known.SG_FIN
@@ -2195,6 +2300,7 @@ private constructor(
                 SK_RC -> Known.SK_RC
                 SL_TIN -> Known.SL_TIN
                 SM_SSI -> Known.SM_SSI
+                SN_NINEA -> Known.SN_NINEA
                 SZ_TIN -> Known.SZ_TIN
                 TG_NIF -> Known.TG_NIF
                 TH_JID -> Known.TH_JID
@@ -2212,7 +2318,9 @@ private constructor(
                 UY_RUT -> Known.UY_RUT
                 UZ_INN -> Known.UZ_INN
                 UZ_PIN -> Known.UZ_PIN
+                VG_CRN -> Known.VG_CRN
                 VN_TIN -> Known.VN_TIN
+                XK_FN -> Known.XK_FN
                 ZA_TRN -> Known.ZA_TRN
                 ZA_VAT -> Known.ZA_VAT
                 ZM_TPIN -> Known.ZM_TPIN
@@ -2525,6 +2633,8 @@ private constructor(
 
             companion object {
 
+                val AGENT_AUTHORIZATION_LETTER = of("agent_authorization_letter")
+
                 val ARTICLES_OF_INCORPORATION = of("articles_of_incorporation")
 
                 val CERTIFICATE_OF_GOOD_STANDING = of("certificate_of_good_standing")
@@ -2537,6 +2647,8 @@ private constructor(
 
                 val IDENTIFICATION_FRONT = of("identification_front")
 
+                val LETTER_OF_ADMINISTRATION = of("letter_of_administration")
+
                 val PROOF_OF_ADDRESS = of("proof_of_address")
 
                 fun of(value: String) = DocumentType(JsonField.of(value))
@@ -2544,12 +2656,14 @@ private constructor(
 
             /** An enum containing [DocumentType]'s known values. */
             enum class Known {
+                AGENT_AUTHORIZATION_LETTER,
                 ARTICLES_OF_INCORPORATION,
                 CERTIFICATE_OF_GOOD_STANDING,
                 EIN_LETTER,
                 GENERIC,
                 IDENTIFICATION_BACK,
                 IDENTIFICATION_FRONT,
+                LETTER_OF_ADMINISTRATION,
                 PROOF_OF_ADDRESS,
             }
 
@@ -2563,12 +2677,14 @@ private constructor(
              * - It was constructed with an arbitrary value using the [of] method.
              */
             enum class Value {
+                AGENT_AUTHORIZATION_LETTER,
                 ARTICLES_OF_INCORPORATION,
                 CERTIFICATE_OF_GOOD_STANDING,
                 EIN_LETTER,
                 GENERIC,
                 IDENTIFICATION_BACK,
                 IDENTIFICATION_FRONT,
+                LETTER_OF_ADMINISTRATION,
                 PROOF_OF_ADDRESS,
                 /**
                  * An enum member indicating that [DocumentType] was instantiated with an unknown
@@ -2586,12 +2702,14 @@ private constructor(
              */
             fun value(): Value =
                 when (this) {
+                    AGENT_AUTHORIZATION_LETTER -> Value.AGENT_AUTHORIZATION_LETTER
                     ARTICLES_OF_INCORPORATION -> Value.ARTICLES_OF_INCORPORATION
                     CERTIFICATE_OF_GOOD_STANDING -> Value.CERTIFICATE_OF_GOOD_STANDING
                     EIN_LETTER -> Value.EIN_LETTER
                     GENERIC -> Value.GENERIC
                     IDENTIFICATION_BACK -> Value.IDENTIFICATION_BACK
                     IDENTIFICATION_FRONT -> Value.IDENTIFICATION_FRONT
+                    LETTER_OF_ADMINISTRATION -> Value.LETTER_OF_ADMINISTRATION
                     PROOF_OF_ADDRESS -> Value.PROOF_OF_ADDRESS
                     else -> Value._UNKNOWN
                 }
@@ -2607,12 +2725,14 @@ private constructor(
              */
             fun known(): Known =
                 when (this) {
+                    AGENT_AUTHORIZATION_LETTER -> Known.AGENT_AUTHORIZATION_LETTER
                     ARTICLES_OF_INCORPORATION -> Known.ARTICLES_OF_INCORPORATION
                     CERTIFICATE_OF_GOOD_STANDING -> Known.CERTIFICATE_OF_GOOD_STANDING
                     EIN_LETTER -> Known.EIN_LETTER
                     GENERIC -> Known.GENERIC
                     IDENTIFICATION_BACK -> Known.IDENTIFICATION_BACK
                     IDENTIFICATION_FRONT -> Known.IDENTIFICATION_FRONT
+                    LETTER_OF_ADMINISTRATION -> Known.LETTER_OF_ADMINISTRATION
                     PROOF_OF_ADDRESS -> Known.PROOF_OF_ADDRESS
                     else -> throw ModernTreasuryInvalidDataException("Unknown DocumentType: $value")
                 }
