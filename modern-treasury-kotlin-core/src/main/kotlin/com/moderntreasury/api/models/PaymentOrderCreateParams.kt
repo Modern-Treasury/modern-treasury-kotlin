@@ -270,6 +270,12 @@ private constructor(
     fun originatingSecondaryPartyName(): String? = body.originatingSecondaryPartyName()
 
     /**
+     * @throws ModernTreasuryInvalidDataException if the JSON field has an unexpected type (e.g. if
+     *   the server responded with an unexpected value).
+     */
+    fun paymentRequestId(): String? = body.paymentRequestId()
+
+    /**
      * Either `normal` or `high`. For ACH and EFT payments, `high` represents a same-day ACH or EFT
      * transfer, respectively. For check payments, `high` can mean an overnight check rather than
      * standard mail.
@@ -637,6 +643,14 @@ private constructor(
      */
     fun _originatingSecondaryPartyName(): MultipartField<String> =
         body._originatingSecondaryPartyName()
+
+    /**
+     * Returns the raw multipart value of [paymentRequestId].
+     *
+     * Unlike [paymentRequestId], this method doesn't throw if the multipart field has an unexpected
+     * type.
+     */
+    fun _paymentRequestId(): MultipartField<String> = body._paymentRequestId()
 
     /**
      * Returns the raw multipart value of [priority].
@@ -1301,6 +1315,21 @@ private constructor(
                 body.originatingSecondaryPartyName(originatingSecondaryPartyName)
             }
 
+        fun paymentRequestId(paymentRequestId: String) = apply {
+            body.paymentRequestId(paymentRequestId)
+        }
+
+        /**
+         * Sets [Builder.paymentRequestId] to an arbitrary multipart value.
+         *
+         * You should usually call [Builder.paymentRequestId] with a well-typed [String] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun paymentRequestId(paymentRequestId: MultipartField<String>) = apply {
+            body.paymentRequestId(paymentRequestId)
+        }
+
         /**
          * Either `normal` or `high`. For ACH and EFT payments, `high` represents a same-day ACH or
          * EFT transfer, respectively. For check payments, `high` can mean an overnight check rather
@@ -1803,6 +1832,7 @@ private constructor(
                 "originating_party_address" to _originatingPartyAddress(),
                 "originating_party_name" to _originatingPartyName(),
                 "originating_secondary_party_name" to _originatingSecondaryPartyName(),
+                "payment_request_id" to _paymentRequestId(),
                 "priority" to _priority(),
                 "process_after" to _processAfter(),
                 "purpose" to _purpose(),
@@ -1856,6 +1886,7 @@ private constructor(
         private val originatingPartyAddress: MultipartField<OriginatingPartyAddress>,
         private val originatingPartyName: MultipartField<String>,
         private val originatingSecondaryPartyName: MultipartField<String>,
+        private val paymentRequestId: MultipartField<String>,
         private val priority: MultipartField<Priority>,
         private val processAfter: MultipartField<OffsetDateTime>,
         private val purpose: MultipartField<String>,
@@ -2127,6 +2158,12 @@ private constructor(
          */
         fun originatingSecondaryPartyName(): String? =
             originatingSecondaryPartyName.value.getNullable("originating_secondary_party_name")
+
+        /**
+         * @throws ModernTreasuryInvalidDataException if the JSON field has an unexpected type (e.g.
+         *   if the server responded with an unexpected value).
+         */
+        fun paymentRequestId(): String? = paymentRequestId.value.getNullable("payment_request_id")
 
         /**
          * Either `normal` or `high`. For ACH and EFT payments, `high` represents a same-day ACH or
@@ -2573,6 +2610,16 @@ private constructor(
         fun _originatingSecondaryPartyName(): MultipartField<String> = originatingSecondaryPartyName
 
         /**
+         * Returns the raw multipart value of [paymentRequestId].
+         *
+         * Unlike [paymentRequestId], this method doesn't throw if the multipart field has an
+         * unexpected type.
+         */
+        @JsonProperty("payment_request_id")
+        @ExcludeMissing
+        fun _paymentRequestId(): MultipartField<String> = paymentRequestId
+
+        /**
          * Returns the raw multipart value of [priority].
          *
          * Unlike [priority], this method doesn't throw if the multipart field has an unexpected
@@ -2817,6 +2864,7 @@ private constructor(
             private var originatingPartyName: MultipartField<String> = MultipartField.of(null)
             private var originatingSecondaryPartyName: MultipartField<String> =
                 MultipartField.of(null)
+            private var paymentRequestId: MultipartField<String> = MultipartField.of(null)
             private var priority: MultipartField<Priority> = MultipartField.of(null)
             private var processAfter: MultipartField<OffsetDateTime> = MultipartField.of(null)
             private var purpose: MultipartField<String> = MultipartField.of(null)
@@ -2873,6 +2921,7 @@ private constructor(
                 originatingPartyName = paymentOrderCreateRequest.originatingPartyName
                 originatingSecondaryPartyName =
                     paymentOrderCreateRequest.originatingSecondaryPartyName
+                paymentRequestId = paymentOrderCreateRequest.paymentRequestId
                 priority = paymentOrderCreateRequest.priority
                 processAfter = paymentOrderCreateRequest.processAfter
                 purpose = paymentOrderCreateRequest.purpose
@@ -3381,6 +3430,20 @@ private constructor(
                 originatingSecondaryPartyName: MultipartField<String>
             ) = apply { this.originatingSecondaryPartyName = originatingSecondaryPartyName }
 
+            fun paymentRequestId(paymentRequestId: String) =
+                paymentRequestId(MultipartField.of(paymentRequestId))
+
+            /**
+             * Sets [Builder.paymentRequestId] to an arbitrary multipart value.
+             *
+             * You should usually call [Builder.paymentRequestId] with a well-typed [String] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun paymentRequestId(paymentRequestId: MultipartField<String>) = apply {
+                this.paymentRequestId = paymentRequestId
+            }
+
             /**
              * Either `normal` or `high`. For ACH and EFT payments, `high` represents a same-day ACH
              * or EFT transfer, respectively. For check payments, `high` can mean an overnight check
@@ -3775,6 +3838,7 @@ private constructor(
                     originatingPartyAddress,
                     originatingPartyName,
                     originatingSecondaryPartyName,
+                    paymentRequestId,
                     priority,
                     processAfter,
                     purpose,
@@ -3839,6 +3903,7 @@ private constructor(
             originatingPartyAddress()?.validate()
             originatingPartyName()
             originatingSecondaryPartyName()
+            paymentRequestId()
             priority()?.validate()
             processAfter()
             purpose()
@@ -3900,6 +3965,7 @@ private constructor(
                 originatingPartyAddress == other.originatingPartyAddress &&
                 originatingPartyName == other.originatingPartyName &&
                 originatingSecondaryPartyName == other.originatingSecondaryPartyName &&
+                paymentRequestId == other.paymentRequestId &&
                 priority == other.priority &&
                 processAfter == other.processAfter &&
                 purpose == other.purpose &&
@@ -3949,6 +4015,7 @@ private constructor(
                 originatingPartyAddress,
                 originatingPartyName,
                 originatingSecondaryPartyName,
+                paymentRequestId,
                 priority,
                 processAfter,
                 purpose,
@@ -3974,7 +4041,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "PaymentOrderCreateRequest{amount=$amount, direction=$direction, originatingAccountId=$originatingAccountId, type=$type, accounting=$accounting, accountingCategoryId=$accountingCategoryId, accountingLedgerClassId=$accountingLedgerClassId, chargeBearer=$chargeBearer, currency=$currency, description=$description, documents=$documents, effectiveDate=$effectiveDate, endToEndId=$endToEndId, expiresAt=$expiresAt, externalId=$externalId, fallbackType=$fallbackType, foreignExchangeContract=$foreignExchangeContract, foreignExchangeIndicator=$foreignExchangeIndicator, ledgerTransaction=$ledgerTransaction, ledgerTransactionId=$ledgerTransactionId, lineItems=$lineItems, metadata=$metadata, nsfProtected=$nsfProtected, originatingPartyAddress=$originatingPartyAddress, originatingPartyName=$originatingPartyName, originatingSecondaryPartyName=$originatingSecondaryPartyName, priority=$priority, processAfter=$processAfter, purpose=$purpose, receivingAccount=$receivingAccount, receivingAccountId=$receivingAccountId, reconciliationStatus=$reconciliationStatus, remittanceInformation=$remittanceInformation, sendRemittanceAdvice=$sendRemittanceAdvice, statementDescriptor=$statementDescriptor, subtype=$subtype, transactionMonitoringEnabled=$transactionMonitoringEnabled, ultimateOriginatingAccountId=$ultimateOriginatingAccountId, ultimateOriginatingPartyAddress=$ultimateOriginatingPartyAddress, ultimateOriginatingPartyIdentifier=$ultimateOriginatingPartyIdentifier, ultimateOriginatingPartyName=$ultimateOriginatingPartyName, ultimateReceivingPartyIdentifier=$ultimateReceivingPartyIdentifier, ultimateReceivingPartyName=$ultimateReceivingPartyName, vendorAttributes=$vendorAttributes, additionalProperties=$additionalProperties}"
+            "PaymentOrderCreateRequest{amount=$amount, direction=$direction, originatingAccountId=$originatingAccountId, type=$type, accounting=$accounting, accountingCategoryId=$accountingCategoryId, accountingLedgerClassId=$accountingLedgerClassId, chargeBearer=$chargeBearer, currency=$currency, description=$description, documents=$documents, effectiveDate=$effectiveDate, endToEndId=$endToEndId, expiresAt=$expiresAt, externalId=$externalId, fallbackType=$fallbackType, foreignExchangeContract=$foreignExchangeContract, foreignExchangeIndicator=$foreignExchangeIndicator, ledgerTransaction=$ledgerTransaction, ledgerTransactionId=$ledgerTransactionId, lineItems=$lineItems, metadata=$metadata, nsfProtected=$nsfProtected, originatingPartyAddress=$originatingPartyAddress, originatingPartyName=$originatingPartyName, originatingSecondaryPartyName=$originatingSecondaryPartyName, paymentRequestId=$paymentRequestId, priority=$priority, processAfter=$processAfter, purpose=$purpose, receivingAccount=$receivingAccount, receivingAccountId=$receivingAccountId, reconciliationStatus=$reconciliationStatus, remittanceInformation=$remittanceInformation, sendRemittanceAdvice=$sendRemittanceAdvice, statementDescriptor=$statementDescriptor, subtype=$subtype, transactionMonitoringEnabled=$transactionMonitoringEnabled, ultimateOriginatingAccountId=$ultimateOriginatingAccountId, ultimateOriginatingPartyAddress=$ultimateOriginatingPartyAddress, ultimateOriginatingPartyIdentifier=$ultimateOriginatingPartyIdentifier, ultimateOriginatingPartyName=$ultimateOriginatingPartyName, ultimateReceivingPartyIdentifier=$ultimateReceivingPartyIdentifier, ultimateReceivingPartyName=$ultimateReceivingPartyName, vendorAttributes=$vendorAttributes, additionalProperties=$additionalProperties}"
     }
 
     /**
@@ -6160,6 +6227,7 @@ private constructor(
         private val accountDetails: MultipartField<List<AccountDetail>>,
         private val accountType: MultipartField<ExternalAccountType>,
         private val contactDetails: MultipartField<List<ContactDetailCreateRequest>>,
+        private val counterpartyId: MultipartField<String>,
         private val externalId: MultipartField<String>,
         private val ledgerAccount: MultipartField<LedgerAccountCreateRequest>,
         private val metadata: MultipartField<Metadata>,
@@ -6194,6 +6262,12 @@ private constructor(
          */
         fun contactDetails(): List<ContactDetailCreateRequest>? =
             contactDetails.value.getNullable("contact_details")
+
+        /**
+         * @throws ModernTreasuryInvalidDataException if the JSON field has an unexpected type (e.g.
+         *   if the server responded with an unexpected value).
+         */
+        fun counterpartyId(): String? = counterpartyId.value.getNullable("counterparty_id")
 
         /**
          * An optional user-defined 180 character unique identifier.
@@ -6309,6 +6383,16 @@ private constructor(
         @JsonProperty("contact_details")
         @ExcludeMissing
         fun _contactDetails(): MultipartField<List<ContactDetailCreateRequest>> = contactDetails
+
+        /**
+         * Returns the raw multipart value of [counterpartyId].
+         *
+         * Unlike [counterpartyId], this method doesn't throw if the multipart field has an
+         * unexpected type.
+         */
+        @JsonProperty("counterparty_id")
+        @ExcludeMissing
+        fun _counterpartyId(): MultipartField<String> = counterpartyId
 
         /**
          * Returns the raw multipart value of [externalId].
@@ -6432,6 +6516,7 @@ private constructor(
             private var accountType: MultipartField<ExternalAccountType> = MultipartField.of(null)
             private var contactDetails: MultipartField<MutableList<ContactDetailCreateRequest>>? =
                 null
+            private var counterpartyId: MultipartField<String> = MultipartField.of(null)
             private var externalId: MultipartField<String> = MultipartField.of(null)
             private var ledgerAccount: MultipartField<LedgerAccountCreateRequest> =
                 MultipartField.of(null)
@@ -6449,6 +6534,7 @@ private constructor(
                 accountDetails = receivingAccount.accountDetails.map { it.toMutableList() }
                 accountType = receivingAccount.accountType
                 contactDetails = receivingAccount.contactDetails.map { it.toMutableList() }
+                counterpartyId = receivingAccount.counterpartyId
                 externalId = receivingAccount.externalId
                 ledgerAccount = receivingAccount.ledgerAccount
                 metadata = receivingAccount.metadata
@@ -6528,6 +6614,20 @@ private constructor(
                     (contactDetails ?: MultipartField.of(mutableListOf())).also {
                         checkKnown("contactDetails", it).add(contactDetail)
                     }
+            }
+
+            fun counterpartyId(counterpartyId: String?) =
+                counterpartyId(MultipartField.of(counterpartyId))
+
+            /**
+             * Sets [Builder.counterpartyId] to an arbitrary multipart value.
+             *
+             * You should usually call [Builder.counterpartyId] with a well-typed [String] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun counterpartyId(counterpartyId: MultipartField<String>) = apply {
+                this.counterpartyId = counterpartyId
             }
 
             /** An optional user-defined 180 character unique identifier. */
@@ -6723,6 +6823,7 @@ private constructor(
                     (accountDetails ?: MultipartField.of(null)).map { it.toImmutable() },
                     accountType,
                     (contactDetails ?: MultipartField.of(null)).map { it.toImmutable() },
+                    counterpartyId,
                     externalId,
                     ledgerAccount,
                     metadata,
@@ -6756,6 +6857,7 @@ private constructor(
             accountDetails()?.forEach { it.validate() }
             accountType()?.validate()
             contactDetails()?.forEach { it.validate() }
+            counterpartyId()
             externalId()
             ledgerAccount()?.validate()
             metadata()?.validate()
@@ -8236,6 +8338,7 @@ private constructor(
                 accountDetails == other.accountDetails &&
                 accountType == other.accountType &&
                 contactDetails == other.contactDetails &&
+                counterpartyId == other.counterpartyId &&
                 externalId == other.externalId &&
                 ledgerAccount == other.ledgerAccount &&
                 metadata == other.metadata &&
@@ -8254,6 +8357,7 @@ private constructor(
                 accountDetails,
                 accountType,
                 contactDetails,
+                counterpartyId,
                 externalId,
                 ledgerAccount,
                 metadata,
@@ -8271,7 +8375,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "ReceivingAccount{accountDetails=$accountDetails, accountType=$accountType, contactDetails=$contactDetails, externalId=$externalId, ledgerAccount=$ledgerAccount, metadata=$metadata, name=$name, partyAddress=$partyAddress, partyIdentifier=$partyIdentifier, partyName=$partyName, partyType=$partyType, plaidProcessorToken=$plaidProcessorToken, routingDetails=$routingDetails, additionalProperties=$additionalProperties}"
+            "ReceivingAccount{accountDetails=$accountDetails, accountType=$accountType, contactDetails=$contactDetails, counterpartyId=$counterpartyId, externalId=$externalId, ledgerAccount=$ledgerAccount, metadata=$metadata, name=$name, partyAddress=$partyAddress, partyIdentifier=$partyIdentifier, partyName=$partyName, partyType=$partyType, plaidProcessorToken=$plaidProcessorToken, routingDetails=$routingDetails, additionalProperties=$additionalProperties}"
     }
 
     /** One of `unreconciled`, `tentatively_reconciled` or `reconciled`. */

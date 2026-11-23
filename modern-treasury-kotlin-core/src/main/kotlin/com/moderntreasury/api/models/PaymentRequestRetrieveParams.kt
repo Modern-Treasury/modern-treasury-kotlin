@@ -7,8 +7,8 @@ import com.moderntreasury.api.core.http.Headers
 import com.moderntreasury.api.core.http.QueryParams
 import java.util.Objects
 
-/** Get a specific hold */
-class HoldRetrieveParams
+/** Gets an incoming wire drawdown request. */
+class PaymentRequestRetrieveParams
 private constructor(
     private val id: String?,
     private val additionalHeaders: Headers,
@@ -27,23 +27,25 @@ private constructor(
 
     companion object {
 
-        fun none(): HoldRetrieveParams = builder().build()
+        fun none(): PaymentRequestRetrieveParams = builder().build()
 
-        /** Returns a mutable builder for constructing an instance of [HoldRetrieveParams]. */
+        /**
+         * Returns a mutable builder for constructing an instance of [PaymentRequestRetrieveParams].
+         */
         fun builder() = Builder()
     }
 
-    /** A builder for [HoldRetrieveParams]. */
+    /** A builder for [PaymentRequestRetrieveParams]. */
     class Builder internal constructor() {
 
         private var id: String? = null
         private var additionalHeaders: Headers.Builder = Headers.builder()
         private var additionalQueryParams: QueryParams.Builder = QueryParams.builder()
 
-        internal fun from(holdRetrieveParams: HoldRetrieveParams) = apply {
-            id = holdRetrieveParams.id
-            additionalHeaders = holdRetrieveParams.additionalHeaders.toBuilder()
-            additionalQueryParams = holdRetrieveParams.additionalQueryParams.toBuilder()
+        internal fun from(paymentRequestRetrieveParams: PaymentRequestRetrieveParams) = apply {
+            id = paymentRequestRetrieveParams.id
+            additionalHeaders = paymentRequestRetrieveParams.additionalHeaders.toBuilder()
+            additionalQueryParams = paymentRequestRetrieveParams.additionalQueryParams.toBuilder()
         }
 
         fun id(id: String?) = apply { this.id = id }
@@ -147,12 +149,16 @@ private constructor(
         }
 
         /**
-         * Returns an immutable instance of [HoldRetrieveParams].
+         * Returns an immutable instance of [PaymentRequestRetrieveParams].
          *
          * Further updates to this [Builder] will not mutate the returned instance.
          */
-        fun build(): HoldRetrieveParams =
-            HoldRetrieveParams(id, additionalHeaders.build(), additionalQueryParams.build())
+        fun build(): PaymentRequestRetrieveParams =
+            PaymentRequestRetrieveParams(
+                id,
+                additionalHeaders.build(),
+                additionalQueryParams.build(),
+            )
     }
 
     fun _pathParam(index: Int): String =
@@ -170,7 +176,7 @@ private constructor(
             return true
         }
 
-        return other is HoldRetrieveParams &&
+        return other is PaymentRequestRetrieveParams &&
             id == other.id &&
             additionalHeaders == other.additionalHeaders &&
             additionalQueryParams == other.additionalQueryParams
@@ -179,5 +185,5 @@ private constructor(
     override fun hashCode(): Int = Objects.hash(id, additionalHeaders, additionalQueryParams)
 
     override fun toString() =
-        "HoldRetrieveParams{id=$id, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
+        "PaymentRequestRetrieveParams{id=$id, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }
