@@ -2,21 +2,21 @@
 
 package com.moderntreasury.api.models
 
-import com.moderntreasury.api.core.AutoPagerAsync
-import com.moderntreasury.api.core.PageAsync
+import com.moderntreasury.api.core.AutoPager
+import com.moderntreasury.api.core.Page
 import com.moderntreasury.api.core.checkRequired
 import com.moderntreasury.api.core.http.Headers
-import com.moderntreasury.api.services.async.HoldServiceAsync
+import com.moderntreasury.api.services.blocking.PaymentRequestService
 import java.util.Objects
 
-/** @see HoldServiceAsync.list */
-class HoldListPageAsync
+/** @see PaymentRequestService.list */
+class PaymentRequestListPage
 private constructor(
-    private val service: HoldServiceAsync,
-    private val params: HoldListParams,
+    private val service: PaymentRequestService,
+    private val params: PaymentRequestListParams,
     private val headers: Headers,
-    private val items: List<HoldListResponse>,
-) : PageAsync<HoldListResponse> {
+    private val items: List<PaymentRequest>,
+) : Page<PaymentRequest> {
 
     fun perPage(): String? = headers.values("X-Per-Page").firstOrNull()
 
@@ -24,28 +24,28 @@ private constructor(
 
     override fun hasNextPage(): Boolean = afterCursor() != null
 
-    fun nextPageParams(): HoldListParams {
+    fun nextPageParams(): PaymentRequestListParams {
         val nextCursor =
             afterCursor() ?: throw IllegalStateException("Cannot construct next page params")
         return params.toBuilder().afterCursor(nextCursor).build()
     }
 
-    override suspend fun nextPage(): HoldListPageAsync = service.list(nextPageParams())
+    override fun nextPage(): PaymentRequestListPage = service.list(nextPageParams())
 
-    fun autoPager(): AutoPagerAsync<HoldListResponse> = AutoPagerAsync.from(this)
+    fun autoPager(): AutoPager<PaymentRequest> = AutoPager.from(this)
 
     /** The parameters that were used to request this page. */
-    fun params(): HoldListParams = params
+    fun params(): PaymentRequestListParams = params
 
     /** The response that this page was parsed from. */
-    override fun items(): List<HoldListResponse> = items
+    override fun items(): List<PaymentRequest> = items
 
     fun toBuilder() = Builder().from(this)
 
     companion object {
 
         /**
-         * Returns a mutable builder for constructing an instance of [HoldListPageAsync].
+         * Returns a mutable builder for constructing an instance of [PaymentRequestListPage].
          *
          * The following fields are required:
          * ```kotlin
@@ -58,33 +58,33 @@ private constructor(
         fun builder() = Builder()
     }
 
-    /** A builder for [HoldListPageAsync]. */
+    /** A builder for [PaymentRequestListPage]. */
     class Builder internal constructor() {
 
-        private var service: HoldServiceAsync? = null
-        private var params: HoldListParams? = null
+        private var service: PaymentRequestService? = null
+        private var params: PaymentRequestListParams? = null
         private var headers: Headers? = null
-        private var items: List<HoldListResponse>? = null
+        private var items: List<PaymentRequest>? = null
 
-        internal fun from(holdListPageAsync: HoldListPageAsync) = apply {
-            service = holdListPageAsync.service
-            params = holdListPageAsync.params
-            headers = holdListPageAsync.headers
-            items = holdListPageAsync.items
+        internal fun from(paymentRequestListPage: PaymentRequestListPage) = apply {
+            service = paymentRequestListPage.service
+            params = paymentRequestListPage.params
+            headers = paymentRequestListPage.headers
+            items = paymentRequestListPage.items
         }
 
-        fun service(service: HoldServiceAsync) = apply { this.service = service }
+        fun service(service: PaymentRequestService) = apply { this.service = service }
 
         /** The parameters that were used to request this page. */
-        fun params(params: HoldListParams) = apply { this.params = params }
+        fun params(params: PaymentRequestListParams) = apply { this.params = params }
 
         fun headers(headers: Headers) = apply { this.headers = headers }
 
         /** The response that this page was parsed from. */
-        fun items(items: List<HoldListResponse>) = apply { this.items = items }
+        fun items(items: List<PaymentRequest>) = apply { this.items = items }
 
         /**
-         * Returns an immutable instance of [HoldListPageAsync].
+         * Returns an immutable instance of [PaymentRequestListPage].
          *
          * Further updates to this [Builder] will not mutate the returned instance.
          *
@@ -98,8 +98,8 @@ private constructor(
          *
          * @throws IllegalStateException if any required field is unset.
          */
-        fun build(): HoldListPageAsync =
-            HoldListPageAsync(
+        fun build(): PaymentRequestListPage =
+            PaymentRequestListPage(
                 checkRequired("service", service),
                 checkRequired("params", params),
                 checkRequired("headers", headers),
@@ -112,7 +112,7 @@ private constructor(
             return true
         }
 
-        return other is HoldListPageAsync &&
+        return other is PaymentRequestListPage &&
             service == other.service &&
             params == other.params &&
             headers == other.headers &&
@@ -122,5 +122,5 @@ private constructor(
     override fun hashCode(): Int = Objects.hash(service, params, headers, items)
 
     override fun toString() =
-        "HoldListPageAsync{service=$service, params=$params, headers=$headers, items=$items}"
+        "PaymentRequestListPage{service=$service, params=$params, headers=$headers, items=$items}"
 }

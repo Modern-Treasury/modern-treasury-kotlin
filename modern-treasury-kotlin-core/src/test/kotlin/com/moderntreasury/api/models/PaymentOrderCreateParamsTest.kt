@@ -136,6 +136,7 @@ internal class PaymentOrderCreateParamsTest {
             )
             .originatingPartyName("originating_party_name")
             .originatingSecondaryPartyName("originating_secondary_party_name")
+            .paymentRequestId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
             .priority(PaymentOrderCreateParams.Priority.HIGH)
             .processAfter(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
             .purpose("purpose")
@@ -160,6 +161,7 @@ internal class PaymentOrderCreateParamsTest {
                             )
                             .build()
                     )
+                    .counterpartyId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                     .externalId("external_id")
                     .ledgerAccount(
                         LedgerAccountCreateRequest.builder()
@@ -380,6 +382,7 @@ internal class PaymentOrderCreateParamsTest {
                 )
                 .originatingPartyName("originating_party_name")
                 .originatingSecondaryPartyName("originating_secondary_party_name")
+                .paymentRequestId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                 .priority(PaymentOrderCreateParams.Priority.HIGH)
                 .processAfter(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .purpose("purpose")
@@ -404,6 +407,7 @@ internal class PaymentOrderCreateParamsTest {
                                 )
                                 .build()
                         )
+                        .counterpartyId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                         .externalId("external_id")
                         .ledgerAccount(
                             LedgerAccountCreateRequest.builder()
@@ -684,6 +688,8 @@ internal class PaymentOrderCreateParamsTest {
                         "originating_party_name" to MultipartField.of("originating_party_name"),
                         "originating_secondary_party_name" to
                             MultipartField.of("originating_secondary_party_name"),
+                        "payment_request_id" to
+                            MultipartField.of("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"),
                         "priority" to MultipartField.of(PaymentOrderCreateParams.Priority.HIGH),
                         "process_after" to
                             MultipartField.of(OffsetDateTime.parse("2019-12-27T18:11:19.117Z")),
@@ -713,6 +719,7 @@ internal class PaymentOrderCreateParamsTest {
                                             )
                                             .build()
                                     )
+                                    .counterpartyId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                     .externalId("external_id")
                                     .ledgerAccount(
                                         LedgerAccountCreateRequest.builder()
