@@ -9,39 +9,40 @@ import com.moderntreasury.api.core.Params
 import com.moderntreasury.api.core.http.Headers
 import com.moderntreasury.api.core.http.QueryParams
 import com.moderntreasury.api.errors.ModernTreasuryInvalidDataException
+import java.time.OffsetDateTime
+import java.time.format.DateTimeFormatter
 import java.util.Objects
 
-/** Get a list of holds. */
-class HoldListParams
+/** Lists incoming wire drawdown requests. */
+class PaymentRequestListParams
 private constructor(
+    private val id: String?,
     private val afterCursor: String?,
-    private val metadata: Metadata?,
+    private val createdAtEnd: OffsetDateTime?,
+    private val createdAtStart: OffsetDateTime?,
+    private val internalAccountId: String?,
     private val perPage: Long?,
     private val status: Status?,
-    private val targetId: String?,
-    private val targetType: TargetType?,
+    private val type: Type?,
     private val additionalHeaders: Headers,
     private val additionalQueryParams: QueryParams,
 ) : Params {
 
+    fun id(): String? = id
+
     fun afterCursor(): String? = afterCursor
 
-    /**
-     * For example, if you want to query for records with metadata key `Type` and value `Loan`, the
-     * query would be `metadata%5BType%5D=Loan`. This encodes the query parameters.
-     */
-    fun metadata(): Metadata? = metadata
+    fun createdAtEnd(): OffsetDateTime? = createdAtEnd
+
+    fun createdAtStart(): OffsetDateTime? = createdAtStart
+
+    fun internalAccountId(): String? = internalAccountId
 
     fun perPage(): Long? = perPage
 
-    /** Only return holds for a specific status. */
     fun status(): Status? = status
 
-    /** Only return holds for a specific target ID. */
-    fun targetId(): String? = targetId
-
-    /** Only return holds for a specific target type. */
-    fun targetType(): TargetType? = targetType
+    fun type(): Type? = type
 
     /** Additional headers to send with the request. */
     fun _additionalHeaders(): Headers = additionalHeaders
@@ -53,42 +54,52 @@ private constructor(
 
     companion object {
 
-        fun none(): HoldListParams = builder().build()
+        fun none(): PaymentRequestListParams = builder().build()
 
-        /** Returns a mutable builder for constructing an instance of [HoldListParams]. */
+        /** Returns a mutable builder for constructing an instance of [PaymentRequestListParams]. */
         fun builder() = Builder()
     }
 
-    /** A builder for [HoldListParams]. */
+    /** A builder for [PaymentRequestListParams]. */
     class Builder internal constructor() {
 
+        private var id: String? = null
         private var afterCursor: String? = null
-        private var metadata: Metadata? = null
+        private var createdAtEnd: OffsetDateTime? = null
+        private var createdAtStart: OffsetDateTime? = null
+        private var internalAccountId: String? = null
         private var perPage: Long? = null
         private var status: Status? = null
-        private var targetId: String? = null
-        private var targetType: TargetType? = null
+        private var type: Type? = null
         private var additionalHeaders: Headers.Builder = Headers.builder()
         private var additionalQueryParams: QueryParams.Builder = QueryParams.builder()
 
-        internal fun from(holdListParams: HoldListParams) = apply {
-            afterCursor = holdListParams.afterCursor
-            metadata = holdListParams.metadata
-            perPage = holdListParams.perPage
-            status = holdListParams.status
-            targetId = holdListParams.targetId
-            targetType = holdListParams.targetType
-            additionalHeaders = holdListParams.additionalHeaders.toBuilder()
-            additionalQueryParams = holdListParams.additionalQueryParams.toBuilder()
+        internal fun from(paymentRequestListParams: PaymentRequestListParams) = apply {
+            id = paymentRequestListParams.id
+            afterCursor = paymentRequestListParams.afterCursor
+            createdAtEnd = paymentRequestListParams.createdAtEnd
+            createdAtStart = paymentRequestListParams.createdAtStart
+            internalAccountId = paymentRequestListParams.internalAccountId
+            perPage = paymentRequestListParams.perPage
+            status = paymentRequestListParams.status
+            type = paymentRequestListParams.type
+            additionalHeaders = paymentRequestListParams.additionalHeaders.toBuilder()
+            additionalQueryParams = paymentRequestListParams.additionalQueryParams.toBuilder()
         }
+
+        fun id(id: String?) = apply { this.id = id }
 
         fun afterCursor(afterCursor: String?) = apply { this.afterCursor = afterCursor }
 
-        /**
-         * For example, if you want to query for records with metadata key `Type` and value `Loan`,
-         * the query would be `metadata%5BType%5D=Loan`. This encodes the query parameters.
-         */
-        fun metadata(metadata: Metadata?) = apply { this.metadata = metadata }
+        fun createdAtEnd(createdAtEnd: OffsetDateTime?) = apply { this.createdAtEnd = createdAtEnd }
+
+        fun createdAtStart(createdAtStart: OffsetDateTime?) = apply {
+            this.createdAtStart = createdAtStart
+        }
+
+        fun internalAccountId(internalAccountId: String?) = apply {
+            this.internalAccountId = internalAccountId
+        }
 
         fun perPage(perPage: Long?) = apply { this.perPage = perPage }
 
@@ -99,14 +110,9 @@ private constructor(
          */
         fun perPage(perPage: Long) = perPage(perPage as Long?)
 
-        /** Only return holds for a specific status. */
         fun status(status: Status?) = apply { this.status = status }
 
-        /** Only return holds for a specific target ID. */
-        fun targetId(targetId: String?) = apply { this.targetId = targetId }
-
-        /** Only return holds for a specific target type. */
-        fun targetType(targetType: TargetType?) = apply { this.targetType = targetType }
+        fun type(type: Type?) = apply { this.type = type }
 
         fun additionalHeaders(additionalHeaders: Headers) = apply {
             this.additionalHeaders.clear()
@@ -207,18 +213,20 @@ private constructor(
         }
 
         /**
-         * Returns an immutable instance of [HoldListParams].
+         * Returns an immutable instance of [PaymentRequestListParams].
          *
          * Further updates to this [Builder] will not mutate the returned instance.
          */
-        fun build(): HoldListParams =
-            HoldListParams(
+        fun build(): PaymentRequestListParams =
+            PaymentRequestListParams(
+                id,
                 afterCursor,
-                metadata,
+                createdAtEnd,
+                createdAtStart,
+                internalAccountId,
                 perPage,
                 status,
-                targetId,
-                targetType,
+                type,
                 additionalHeaders.build(),
                 additionalQueryParams.build(),
             )
@@ -229,121 +237,22 @@ private constructor(
     override fun _queryParams(): QueryParams =
         QueryParams.builder()
             .apply {
+                id?.let { put("id", it) }
                 afterCursor?.let { put("after_cursor", it) }
-                metadata?.let {
-                    it._additionalProperties().keys().forEach { key ->
-                        it._additionalProperties().values(key).forEach { value ->
-                            put("metadata[$key]", value)
-                        }
-                    }
+                createdAtEnd?.let {
+                    put("created_at_end", DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(it))
                 }
+                createdAtStart?.let {
+                    put("created_at_start", DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(it))
+                }
+                internalAccountId?.let { put("internal_account_id", it) }
                 perPage?.let { put("per_page", it.toString()) }
                 status?.let { put("status", it.toString()) }
-                targetId?.let { put("target_id", it) }
-                targetType?.let { put("target_type", it.toString()) }
+                type?.let { put("type", it.toString()) }
                 putAll(additionalQueryParams)
             }
             .build()
 
-    /**
-     * For example, if you want to query for records with metadata key `Type` and value `Loan`, the
-     * query would be `metadata%5BType%5D=Loan`. This encodes the query parameters.
-     */
-    class Metadata private constructor(private val additionalProperties: QueryParams) {
-
-        /** Query params to send with the request. */
-        fun _additionalProperties(): QueryParams = additionalProperties
-
-        fun toBuilder() = Builder().from(this)
-
-        companion object {
-
-            /** Returns a mutable builder for constructing an instance of [Metadata]. */
-            fun builder() = Builder()
-        }
-
-        /** A builder for [Metadata]. */
-        class Builder internal constructor() {
-
-            private var additionalProperties: QueryParams.Builder = QueryParams.builder()
-
-            internal fun from(metadata: Metadata) = apply {
-                additionalProperties = metadata.additionalProperties.toBuilder()
-            }
-
-            fun additionalProperties(additionalProperties: QueryParams) = apply {
-                this.additionalProperties.clear()
-                putAllAdditionalProperties(additionalProperties)
-            }
-
-            fun additionalProperties(additionalProperties: Map<String, Iterable<String>>) = apply {
-                this.additionalProperties.clear()
-                putAllAdditionalProperties(additionalProperties)
-            }
-
-            fun putAdditionalProperty(key: String, value: String) = apply {
-                additionalProperties.put(key, value)
-            }
-
-            fun putAdditionalProperties(key: String, values: Iterable<String>) = apply {
-                additionalProperties.put(key, values)
-            }
-
-            fun putAllAdditionalProperties(additionalProperties: QueryParams) = apply {
-                this.additionalProperties.putAll(additionalProperties)
-            }
-
-            fun putAllAdditionalProperties(additionalProperties: Map<String, Iterable<String>>) =
-                apply {
-                    this.additionalProperties.putAll(additionalProperties)
-                }
-
-            fun replaceAdditionalProperties(key: String, value: String) = apply {
-                additionalProperties.replace(key, value)
-            }
-
-            fun replaceAdditionalProperties(key: String, values: Iterable<String>) = apply {
-                additionalProperties.replace(key, values)
-            }
-
-            fun replaceAllAdditionalProperties(additionalProperties: QueryParams) = apply {
-                this.additionalProperties.replaceAll(additionalProperties)
-            }
-
-            fun replaceAllAdditionalProperties(
-                additionalProperties: Map<String, Iterable<String>>
-            ) = apply { this.additionalProperties.replaceAll(additionalProperties) }
-
-            fun removeAdditionalProperties(key: String) = apply { additionalProperties.remove(key) }
-
-            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
-                additionalProperties.removeAll(keys)
-            }
-
-            /**
-             * Returns an immutable instance of [Metadata].
-             *
-             * Further updates to this [Builder] will not mutate the returned instance.
-             */
-            fun build(): Metadata = Metadata(additionalProperties.build())
-        }
-
-        override fun equals(other: Any?): Boolean {
-            if (this === other) {
-                return true
-            }
-
-            return other is Metadata && additionalProperties == other.additionalProperties
-        }
-
-        private val hashCode: Int by lazy { Objects.hash(additionalProperties) }
-
-        override fun hashCode(): Int = hashCode
-
-        override fun toString() = "Metadata{additionalProperties=$additionalProperties}"
-    }
-
-    /** Only return holds for a specific status. */
     class Status @JsonCreator private constructor(private val value: JsonField<String>) : Enum {
 
         /**
@@ -358,17 +267,23 @@ private constructor(
 
         companion object {
 
-            val ACTIVE = of("active")
+            val APPROVED = of("approved")
 
-            val RESOLVED = of("resolved")
+            val CANCELLED = of("cancelled")
+
+            val DECLINED = of("declined")
+
+            val PENDING = of("pending")
 
             fun of(value: String) = Status(JsonField.of(value))
         }
 
         /** An enum containing [Status]'s known values. */
         enum class Known {
-            ACTIVE,
-            RESOLVED,
+            APPROVED,
+            CANCELLED,
+            DECLINED,
+            PENDING,
         }
 
         /**
@@ -381,8 +296,10 @@ private constructor(
          * - It was constructed with an arbitrary value using the [of] method.
          */
         enum class Value {
-            ACTIVE,
-            RESOLVED,
+            APPROVED,
+            CANCELLED,
+            DECLINED,
+            PENDING,
             /** An enum member indicating that [Status] was instantiated with an unknown value. */
             _UNKNOWN,
         }
@@ -396,8 +313,10 @@ private constructor(
          */
         fun value(): Value =
             when (this) {
-                ACTIVE -> Value.ACTIVE
-                RESOLVED -> Value.RESOLVED
+                APPROVED -> Value.APPROVED
+                CANCELLED -> Value.CANCELLED
+                DECLINED -> Value.DECLINED
+                PENDING -> Value.PENDING
                 else -> Value._UNKNOWN
             }
 
@@ -412,8 +331,10 @@ private constructor(
          */
         fun known(): Known =
             when (this) {
-                ACTIVE -> Known.ACTIVE
-                RESOLVED -> Known.RESOLVED
+                APPROVED -> Known.APPROVED
+                CANCELLED -> Known.CANCELLED
+                DECLINED -> Known.DECLINED
+                PENDING -> Known.PENDING
                 else -> throw ModernTreasuryInvalidDataException("Unknown Status: $value")
             }
 
@@ -478,8 +399,7 @@ private constructor(
         override fun toString() = value.toString()
     }
 
-    /** Only return holds for a specific target type. */
-    class TargetType @JsonCreator private constructor(private val value: JsonField<String>) : Enum {
+    class Type @JsonCreator private constructor(private val value: JsonField<String>) : Enum {
 
         /**
          * Returns this class instance's raw value.
@@ -493,30 +413,28 @@ private constructor(
 
         companion object {
 
-            val PAYMENT_ORDER = of("payment_order")
+            val WIRE = of("wire")
 
-            fun of(value: String) = TargetType(JsonField.of(value))
+            fun of(value: String) = Type(JsonField.of(value))
         }
 
-        /** An enum containing [TargetType]'s known values. */
+        /** An enum containing [Type]'s known values. */
         enum class Known {
-            PAYMENT_ORDER
+            WIRE
         }
 
         /**
-         * An enum containing [TargetType]'s known values, as well as an [_UNKNOWN] member.
+         * An enum containing [Type]'s known values, as well as an [_UNKNOWN] member.
          *
-         * An instance of [TargetType] can contain an unknown value in a couple of cases:
+         * An instance of [Type] can contain an unknown value in a couple of cases:
          * - It was deserialized from data that doesn't match any known member. For example, if the
          *   SDK is on an older version than the API, then the API may respond with new members that
          *   the SDK is unaware of.
          * - It was constructed with an arbitrary value using the [of] method.
          */
         enum class Value {
-            PAYMENT_ORDER,
-            /**
-             * An enum member indicating that [TargetType] was instantiated with an unknown value.
-             */
+            WIRE,
+            /** An enum member indicating that [Type] was instantiated with an unknown value. */
             _UNKNOWN,
         }
 
@@ -529,7 +447,7 @@ private constructor(
          */
         fun value(): Value =
             when (this) {
-                PAYMENT_ORDER -> Value.PAYMENT_ORDER
+                WIRE -> Value.WIRE
                 else -> Value._UNKNOWN
             }
 
@@ -544,8 +462,8 @@ private constructor(
          */
         fun known(): Known =
             when (this) {
-                PAYMENT_ORDER -> Known.PAYMENT_ORDER
-                else -> throw ModernTreasuryInvalidDataException("Unknown TargetType: $value")
+                WIRE -> Known.WIRE
+                else -> throw ModernTreasuryInvalidDataException("Unknown Type: $value")
             }
 
         /**
@@ -571,7 +489,7 @@ private constructor(
          * @throws ModernTreasuryInvalidDataException if any value type in this object doesn't match
          *   its expected type.
          */
-        fun validate(): TargetType = apply {
+        fun validate(): Type = apply {
             if (validated) {
                 return@apply
             }
@@ -601,7 +519,7 @@ private constructor(
                 return true
             }
 
-            return other is TargetType && value == other.value
+            return other is Type && value == other.value
         }
 
         override fun hashCode() = value.hashCode()
@@ -614,29 +532,33 @@ private constructor(
             return true
         }
 
-        return other is HoldListParams &&
+        return other is PaymentRequestListParams &&
+            id == other.id &&
             afterCursor == other.afterCursor &&
-            metadata == other.metadata &&
+            createdAtEnd == other.createdAtEnd &&
+            createdAtStart == other.createdAtStart &&
+            internalAccountId == other.internalAccountId &&
             perPage == other.perPage &&
             status == other.status &&
-            targetId == other.targetId &&
-            targetType == other.targetType &&
+            type == other.type &&
             additionalHeaders == other.additionalHeaders &&
             additionalQueryParams == other.additionalQueryParams
     }
 
     override fun hashCode(): Int =
         Objects.hash(
+            id,
             afterCursor,
-            metadata,
+            createdAtEnd,
+            createdAtStart,
+            internalAccountId,
             perPage,
             status,
-            targetId,
-            targetType,
+            type,
             additionalHeaders,
             additionalQueryParams,
         )
 
     override fun toString() =
-        "HoldListParams{afterCursor=$afterCursor, metadata=$metadata, perPage=$perPage, status=$status, targetId=$targetId, targetType=$targetType, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
+        "PaymentRequestListParams{id=$id, afterCursor=$afterCursor, createdAtEnd=$createdAtEnd, createdAtStart=$createdAtStart, internalAccountId=$internalAccountId, perPage=$perPage, status=$status, type=$type, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }

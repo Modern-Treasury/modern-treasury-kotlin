@@ -85,6 +85,7 @@ internal class ProGuardCompatibilityTest {
         assertThat(client.paymentFlows()).isNotNull()
         assertThat(client.paymentOrders()).isNotNull()
         assertThat(client.paymentReferences()).isNotNull()
+        assertThat(client.paymentRequests()).isNotNull()
         assertThat(client.returns()).isNotNull()
         assertThat(client.transactions()).isNotNull()
         assertThat(client.validations()).isNotNull()

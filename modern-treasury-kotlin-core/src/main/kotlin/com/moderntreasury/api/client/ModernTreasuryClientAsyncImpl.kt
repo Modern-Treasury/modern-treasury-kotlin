@@ -91,6 +91,8 @@ import com.moderntreasury.api.services.async.PaymentOrderServiceAsync
 import com.moderntreasury.api.services.async.PaymentOrderServiceAsyncImpl
 import com.moderntreasury.api.services.async.PaymentReferenceServiceAsync
 import com.moderntreasury.api.services.async.PaymentReferenceServiceAsyncImpl
+import com.moderntreasury.api.services.async.PaymentRequestServiceAsync
+import com.moderntreasury.api.services.async.PaymentRequestServiceAsyncImpl
 import com.moderntreasury.api.services.async.ReturnServiceAsync
 import com.moderntreasury.api.services.async.ReturnServiceAsyncImpl
 import com.moderntreasury.api.services.async.RoutingDetailServiceAsync
@@ -212,6 +214,10 @@ class ModernTreasuryClientAsyncImpl(private val clientOptions: ClientOptions) :
 
     private val paymentReferences: PaymentReferenceServiceAsync by lazy {
         PaymentReferenceServiceAsyncImpl(clientOptionsWithUserAgent)
+    }
+
+    private val paymentRequests: PaymentRequestServiceAsync by lazy {
+        PaymentRequestServiceAsyncImpl(clientOptionsWithUserAgent)
     }
 
     private val returns: ReturnServiceAsync by lazy {
@@ -347,6 +353,8 @@ class ModernTreasuryClientAsyncImpl(private val clientOptions: ClientOptions) :
     override fun paymentOrders(): PaymentOrderServiceAsync = paymentOrders
 
     override fun paymentReferences(): PaymentReferenceServiceAsync = paymentReferences
+
+    override fun paymentRequests(): PaymentRequestServiceAsync = paymentRequests
 
     override fun returns(): ReturnServiceAsync = returns
 
@@ -504,6 +512,10 @@ class ModernTreasuryClientAsyncImpl(private val clientOptions: ClientOptions) :
             PaymentReferenceServiceAsyncImpl.WithRawResponseImpl(clientOptions)
         }
 
+        private val paymentRequests: PaymentRequestServiceAsync.WithRawResponse by lazy {
+            PaymentRequestServiceAsyncImpl.WithRawResponseImpl(clientOptions)
+        }
+
         private val returns: ReturnServiceAsync.WithRawResponse by lazy {
             ReturnServiceAsyncImpl.WithRawResponseImpl(clientOptions)
         }
@@ -651,6 +663,8 @@ class ModernTreasuryClientAsyncImpl(private val clientOptions: ClientOptions) :
 
         override fun paymentReferences(): PaymentReferenceServiceAsync.WithRawResponse =
             paymentReferences
+
+        override fun paymentRequests(): PaymentRequestServiceAsync.WithRawResponse = paymentRequests
 
         override fun returns(): ReturnServiceAsync.WithRawResponse = returns
 

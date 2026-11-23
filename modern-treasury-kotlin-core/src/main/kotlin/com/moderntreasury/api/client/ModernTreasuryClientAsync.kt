@@ -45,6 +45,7 @@ import com.moderntreasury.api.services.async.PaymentActionServiceAsync
 import com.moderntreasury.api.services.async.PaymentFlowServiceAsync
 import com.moderntreasury.api.services.async.PaymentOrderServiceAsync
 import com.moderntreasury.api.services.async.PaymentReferenceServiceAsync
+import com.moderntreasury.api.services.async.PaymentRequestServiceAsync
 import com.moderntreasury.api.services.async.ReturnServiceAsync
 import com.moderntreasury.api.services.async.RoutingDetailServiceAsync
 import com.moderntreasury.api.services.async.TransactionServiceAsync
@@ -133,6 +134,8 @@ interface ModernTreasuryClientAsync {
     fun paymentOrders(): PaymentOrderServiceAsync
 
     fun paymentReferences(): PaymentReferenceServiceAsync
+
+    fun paymentRequests(): PaymentRequestServiceAsync
 
     fun returns(): ReturnServiceAsync
 
@@ -259,6 +262,8 @@ interface ModernTreasuryClientAsync {
         fun paymentOrders(): PaymentOrderServiceAsync.WithRawResponse
 
         fun paymentReferences(): PaymentReferenceServiceAsync.WithRawResponse
+
+        fun paymentRequests(): PaymentRequestServiceAsync.WithRawResponse
 
         fun returns(): ReturnServiceAsync.WithRawResponse
 
