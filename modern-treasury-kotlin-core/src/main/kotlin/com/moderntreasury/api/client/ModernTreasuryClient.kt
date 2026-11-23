@@ -45,6 +45,7 @@ import com.moderntreasury.api.services.blocking.PaymentActionService
 import com.moderntreasury.api.services.blocking.PaymentFlowService
 import com.moderntreasury.api.services.blocking.PaymentOrderService
 import com.moderntreasury.api.services.blocking.PaymentReferenceService
+import com.moderntreasury.api.services.blocking.PaymentRequestService
 import com.moderntreasury.api.services.blocking.ReturnService
 import com.moderntreasury.api.services.blocking.RoutingDetailService
 import com.moderntreasury.api.services.blocking.TransactionService
@@ -133,6 +134,8 @@ interface ModernTreasuryClient {
     fun paymentOrders(): PaymentOrderService
 
     fun paymentReferences(): PaymentReferenceService
+
+    fun paymentRequests(): PaymentRequestService
 
     fun returns(): ReturnService
 
@@ -258,6 +261,8 @@ interface ModernTreasuryClient {
         fun paymentOrders(): PaymentOrderService.WithRawResponse
 
         fun paymentReferences(): PaymentReferenceService.WithRawResponse
+
+        fun paymentRequests(): PaymentRequestService.WithRawResponse
 
         fun returns(): ReturnService.WithRawResponse
 
