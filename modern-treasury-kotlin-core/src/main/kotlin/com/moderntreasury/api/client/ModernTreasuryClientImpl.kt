@@ -91,6 +91,8 @@ import com.moderntreasury.api.services.blocking.PaymentOrderService
 import com.moderntreasury.api.services.blocking.PaymentOrderServiceImpl
 import com.moderntreasury.api.services.blocking.PaymentReferenceService
 import com.moderntreasury.api.services.blocking.PaymentReferenceServiceImpl
+import com.moderntreasury.api.services.blocking.PaymentRequestService
+import com.moderntreasury.api.services.blocking.PaymentRequestServiceImpl
 import com.moderntreasury.api.services.blocking.ReturnService
 import com.moderntreasury.api.services.blocking.ReturnServiceImpl
 import com.moderntreasury.api.services.blocking.RoutingDetailService
@@ -209,6 +211,10 @@ class ModernTreasuryClientImpl(private val clientOptions: ClientOptions) : Moder
 
     private val paymentReferences: PaymentReferenceService by lazy {
         PaymentReferenceServiceImpl(clientOptionsWithUserAgent)
+    }
+
+    private val paymentRequests: PaymentRequestService by lazy {
+        PaymentRequestServiceImpl(clientOptionsWithUserAgent)
     }
 
     private val returns: ReturnService by lazy { ReturnServiceImpl(clientOptionsWithUserAgent) }
@@ -340,6 +346,8 @@ class ModernTreasuryClientImpl(private val clientOptions: ClientOptions) : Moder
     override fun paymentOrders(): PaymentOrderService = paymentOrders
 
     override fun paymentReferences(): PaymentReferenceService = paymentReferences
+
+    override fun paymentRequests(): PaymentRequestService = paymentRequests
 
     override fun returns(): ReturnService = returns
 
@@ -489,6 +497,10 @@ class ModernTreasuryClientImpl(private val clientOptions: ClientOptions) : Moder
             PaymentReferenceServiceImpl.WithRawResponseImpl(clientOptions)
         }
 
+        private val paymentRequests: PaymentRequestService.WithRawResponse by lazy {
+            PaymentRequestServiceImpl.WithRawResponseImpl(clientOptions)
+        }
+
         private val returns: ReturnService.WithRawResponse by lazy {
             ReturnServiceImpl.WithRawResponseImpl(clientOptions)
         }
@@ -629,6 +641,8 @@ class ModernTreasuryClientImpl(private val clientOptions: ClientOptions) : Moder
 
         override fun paymentReferences(): PaymentReferenceService.WithRawResponse =
             paymentReferences
+
+        override fun paymentRequests(): PaymentRequestService.WithRawResponse = paymentRequests
 
         override fun returns(): ReturnService.WithRawResponse = returns
 
