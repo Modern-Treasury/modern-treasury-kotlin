@@ -192,7 +192,7 @@ internal class ServiceParamsTest {
                                 .documentType(
                                     CounterpartyCreateParams.LegalEntityCreateRequest.Document
                                         .DocumentType
-                                        .ARTICLES_OF_INCORPORATION
+                                        .AGENT_AUTHORIZATION_LETTER
                                 )
                                 .fileData("file_data")
                                 .filename("filename")
@@ -211,7 +211,7 @@ internal class ServiceParamsTest {
                                     IdentificationCreateRequest.Document.builder()
                                         .documentType(
                                             IdentificationCreateRequest.Document.DocumentType
-                                                .ARTICLES_OF_INCORPORATION
+                                                .AGENT_AUTHORIZATION_LETTER
                                         )
                                         .fileData("file_data")
                                         .filename("filename")
@@ -297,7 +297,7 @@ internal class ServiceParamsTest {
                                             ChildLegalEntityCreate.Document.builder()
                                                 .documentType(
                                                     ChildLegalEntityCreate.Document.DocumentType
-                                                        .ARTICLES_OF_INCORPORATION
+                                                        .AGENT_AUTHORIZATION_LETTER
                                                 )
                                                 .fileData("file_data")
                                                 .filename("filename")
@@ -317,7 +317,7 @@ internal class ServiceParamsTest {
                                                         .documentType(
                                                             IdentificationCreateRequest.Document
                                                                 .DocumentType
-                                                                .ARTICLES_OF_INCORPORATION
+                                                                .AGENT_AUTHORIZATION_LETTER
                                                         )
                                                         .fileData("file_data")
                                                         .filename("filename")
