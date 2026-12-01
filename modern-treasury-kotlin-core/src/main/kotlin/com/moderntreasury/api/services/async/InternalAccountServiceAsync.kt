@@ -10,7 +10,6 @@ import com.moderntreasury.api.models.InternalAccount
 import com.moderntreasury.api.models.InternalAccountCreateParams
 import com.moderntreasury.api.models.InternalAccountListPageAsync
 import com.moderntreasury.api.models.InternalAccountListParams
-import com.moderntreasury.api.models.InternalAccountRequestClosureParams
 import com.moderntreasury.api.models.InternalAccountRetrieveParams
 import com.moderntreasury.api.models.InternalAccountUpdateAccountCapabilityParams
 import com.moderntreasury.api.models.InternalAccountUpdateAccountCapabilityResponse
@@ -82,29 +81,6 @@ interface InternalAccountServiceAsync {
     /** @see list */
     suspend fun list(requestOptions: RequestOptions): InternalAccountListPageAsync =
         list(InternalAccountListParams.none(), requestOptions)
-
-    /**
-     * This endpoint has been deprecated. Request closure with PATCH /api/internal_accounts/{id} and
-     * status: "pending_closure".
-     */
-    @Deprecated("deprecated")
-    suspend fun requestClosure(
-        id: String,
-        params: InternalAccountRequestClosureParams = InternalAccountRequestClosureParams.none(),
-        requestOptions: RequestOptions = RequestOptions.none(),
-    ): InternalAccount = requestClosure(params.toBuilder().id(id).build(), requestOptions)
-
-    /** @see requestClosure */
-    @Deprecated("deprecated")
-    suspend fun requestClosure(
-        params: InternalAccountRequestClosureParams,
-        requestOptions: RequestOptions = RequestOptions.none(),
-    ): InternalAccount
-
-    /** @see requestClosure */
-    @Deprecated("deprecated")
-    suspend fun requestClosure(id: String, requestOptions: RequestOptions): InternalAccount =
-        requestClosure(id, InternalAccountRequestClosureParams.none(), requestOptions)
 
     /** update account_capability */
     suspend fun updateAccountCapability(
@@ -217,37 +193,6 @@ interface InternalAccountServiceAsync {
             requestOptions: RequestOptions
         ): HttpResponseFor<InternalAccountListPageAsync> =
             list(InternalAccountListParams.none(), requestOptions)
-
-        /**
-         * Returns a raw HTTP response for `post /api/internal_accounts/{id}/request_closure`, but
-         * is otherwise the same as [InternalAccountServiceAsync.requestClosure].
-         */
-        @Deprecated("deprecated")
-        @MustBeClosed
-        suspend fun requestClosure(
-            id: String,
-            params: InternalAccountRequestClosureParams =
-                InternalAccountRequestClosureParams.none(),
-            requestOptions: RequestOptions = RequestOptions.none(),
-        ): HttpResponseFor<InternalAccount> =
-            requestClosure(params.toBuilder().id(id).build(), requestOptions)
-
-        /** @see requestClosure */
-        @Deprecated("deprecated")
-        @MustBeClosed
-        suspend fun requestClosure(
-            params: InternalAccountRequestClosureParams,
-            requestOptions: RequestOptions = RequestOptions.none(),
-        ): HttpResponseFor<InternalAccount>
-
-        /** @see requestClosure */
-        @Deprecated("deprecated")
-        @MustBeClosed
-        suspend fun requestClosure(
-            id: String,
-            requestOptions: RequestOptions,
-        ): HttpResponseFor<InternalAccount> =
-            requestClosure(id, InternalAccountRequestClosureParams.none(), requestOptions)
 
         /**
          * Returns a raw HTTP response for `patch
