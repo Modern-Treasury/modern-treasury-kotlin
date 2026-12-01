@@ -23,7 +23,7 @@ internal class CaseTest {
                         .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                         .category(
                             Case.RequestedAction.Category
-                                .ONBOARDING_ARTICLES_OF_INCORPORATION_FAILURE
+                                .ONBOARDING_BUSINESS_REGISTRY_VERIFICATION_FAILURE
                         )
                         .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .field(Case.RequestedAction.Field.ARTICLES_OF_INCORPORATION)
@@ -39,7 +39,7 @@ internal class CaseTest {
                         .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                         .category(
                             Case.RequestedAction.Category
-                                .ONBOARDING_ARTICLES_OF_INCORPORATION_FAILURE
+                                .ONBOARDING_BUSINESS_REGISTRY_VERIFICATION_FAILURE
                         )
                         .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .field(Case.RequestedAction.Field.ARTICLES_OF_INCORPORATION)
@@ -65,7 +65,8 @@ internal class CaseTest {
                 Case.RequestedAction.builder()
                     .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                     .category(
-                        Case.RequestedAction.Category.ONBOARDING_ARTICLES_OF_INCORPORATION_FAILURE
+                        Case.RequestedAction.Category
+                            .ONBOARDING_BUSINESS_REGISTRY_VERIFICATION_FAILURE
                     )
                     .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .field(Case.RequestedAction.Field.ARTICLES_OF_INCORPORATION)
@@ -81,7 +82,8 @@ internal class CaseTest {
                 Case.RequestedAction.builder()
                     .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                     .category(
-                        Case.RequestedAction.Category.ONBOARDING_ARTICLES_OF_INCORPORATION_FAILURE
+                        Case.RequestedAction.Category
+                            .ONBOARDING_BUSINESS_REGISTRY_VERIFICATION_FAILURE
                     )
                     .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .field(Case.RequestedAction.Field.ARTICLES_OF_INCORPORATION)
@@ -112,7 +114,7 @@ internal class CaseTest {
                         .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                         .category(
                             Case.RequestedAction.Category
-                                .ONBOARDING_ARTICLES_OF_INCORPORATION_FAILURE
+                                .ONBOARDING_BUSINESS_REGISTRY_VERIFICATION_FAILURE
                         )
                         .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .field(Case.RequestedAction.Field.ARTICLES_OF_INCORPORATION)
@@ -128,7 +130,7 @@ internal class CaseTest {
                         .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                         .category(
                             Case.RequestedAction.Category
-                                .ONBOARDING_ARTICLES_OF_INCORPORATION_FAILURE
+                                .ONBOARDING_BUSINESS_REGISTRY_VERIFICATION_FAILURE
                         )
                         .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .field(Case.RequestedAction.Field.ARTICLES_OF_INCORPORATION)

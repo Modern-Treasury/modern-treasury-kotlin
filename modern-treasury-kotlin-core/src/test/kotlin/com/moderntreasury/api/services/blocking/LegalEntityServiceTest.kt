@@ -82,7 +82,7 @@ internal class LegalEntityServiceTest {
                         LegalEntityCreateParams.Document.builder()
                             .documentType(
                                 LegalEntityCreateParams.Document.DocumentType
-                                    .ARTICLES_OF_INCORPORATION
+                                    .AGENT_AUTHORIZATION_LETTER
                             )
                             .fileData("file_data")
                             .filename("filename")
@@ -101,7 +101,7 @@ internal class LegalEntityServiceTest {
                                 IdentificationCreateRequest.Document.builder()
                                     .documentType(
                                         IdentificationCreateRequest.Document.DocumentType
-                                            .ARTICLES_OF_INCORPORATION
+                                            .AGENT_AUTHORIZATION_LETTER
                                     )
                                     .fileData("file_data")
                                     .filename("filename")
@@ -186,7 +186,7 @@ internal class LegalEntityServiceTest {
                                         ChildLegalEntityCreate.Document.builder()
                                             .documentType(
                                                 ChildLegalEntityCreate.Document.DocumentType
-                                                    .ARTICLES_OF_INCORPORATION
+                                                    .AGENT_AUTHORIZATION_LETTER
                                             )
                                             .fileData("file_data")
                                             .filename("filename")
@@ -206,7 +206,7 @@ internal class LegalEntityServiceTest {
                                                     .documentType(
                                                         IdentificationCreateRequest.Document
                                                             .DocumentType
-                                                            .ARTICLES_OF_INCORPORATION
+                                                            .AGENT_AUTHORIZATION_LETTER
                                                     )
                                                     .fileData("file_data")
                                                     .filename("filename")
@@ -546,7 +546,7 @@ internal class LegalEntityServiceTest {
                                 IdentificationCreateRequest.Document.builder()
                                     .documentType(
                                         IdentificationCreateRequest.Document.DocumentType
-                                            .ARTICLES_OF_INCORPORATION
+                                            .AGENT_AUTHORIZATION_LETTER
                                     )
                                     .fileData("file_data")
                                     .filename("filename")

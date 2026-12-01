@@ -144,8 +144,8 @@ private constructor(
             body.options(paymentFlowCreateRequest)
         }
 
-        /** Alias for calling [options] with `Options.ofType(type)`. */
-        fun options(type: Options.Type) = apply { body.options(type) }
+        /** Alias for calling [options] with `Options.ofUnionMember2(unionMember2)`. */
+        fun options(unionMember2: Options.UnionMember2) = apply { body.options(unionMember2) }
 
         fun template(template: Template) = apply { body.template(template) }
 
@@ -417,8 +417,9 @@ private constructor(
             fun options(paymentFlowCreateRequest: Options.PaymentFlowCreateRequest) =
                 options(Options.ofPaymentFlowCreateRequest(paymentFlowCreateRequest))
 
-            /** Alias for calling [options] with `Options.ofType(type)`. */
-            fun options(type: Options.Type) = options(Options.ofType(type))
+            /** Alias for calling [options] with `Options.ofUnionMember2(unionMember2)`. */
+            fun options(unionMember2: Options.UnionMember2) =
+                options(Options.ofUnionMember2(unionMember2))
 
             fun template(template: Template) = template(JsonField.of(template))
 
@@ -535,7 +536,7 @@ private constructor(
     private constructor(
         private val accountCollectionFlowCreateRequest: AccountCollectionFlowCreateRequest? = null,
         private val paymentFlowCreateRequest: PaymentFlowCreateRequest? = null,
-        private val type: Type? = null,
+        private val unionMember2: UnionMember2? = null,
         private val _json: JsonValue? = null,
     ) {
 
@@ -544,14 +545,14 @@ private constructor(
 
         fun paymentFlowCreateRequest(): PaymentFlowCreateRequest? = paymentFlowCreateRequest
 
-        fun type(): Type? = type
+        fun unionMember2(): UnionMember2? = unionMember2
 
         fun isAccountCollectionFlowCreateRequest(): Boolean =
             accountCollectionFlowCreateRequest != null
 
         fun isPaymentFlowCreateRequest(): Boolean = paymentFlowCreateRequest != null
 
-        fun isType(): Boolean = type != null
+        fun isUnionMember2(): Boolean = unionMember2 != null
 
         fun asAccountCollectionFlowCreateRequest(): AccountCollectionFlowCreateRequest =
             accountCollectionFlowCreateRequest.getOrThrow("accountCollectionFlowCreateRequest")
@@ -559,7 +560,7 @@ private constructor(
         fun asPaymentFlowCreateRequest(): PaymentFlowCreateRequest =
             paymentFlowCreateRequest.getOrThrow("paymentFlowCreateRequest")
 
-        fun asType(): Type = type.getOrThrow("type")
+        fun asUnionMember2(): UnionMember2 = unionMember2.getOrThrow("unionMember2")
 
         fun _json(): JsonValue? = _json
 
@@ -595,7 +596,7 @@ private constructor(
                     )
                 paymentFlowCreateRequest != null ->
                     visitor.visitPaymentFlowCreateRequest(paymentFlowCreateRequest)
-                type != null -> visitor.visitType(type)
+                unionMember2 != null -> visitor.visitUnionMember2(unionMember2)
                 else -> visitor.unknown(_json)
             }
 
@@ -629,8 +630,8 @@ private constructor(
                         paymentFlowCreateRequest.validate()
                     }
 
-                    override fun visitType(type: Type) {
-                        type.validate()
+                    override fun visitUnionMember2(unionMember2: UnionMember2) {
+                        unionMember2.validate()
                     }
                 }
             )
@@ -662,7 +663,8 @@ private constructor(
                         paymentFlowCreateRequest: PaymentFlowCreateRequest
                     ) = paymentFlowCreateRequest.validity()
 
-                    override fun visitType(type: Type) = type.validity()
+                    override fun visitUnionMember2(unionMember2: UnionMember2) =
+                        unionMember2.validity()
 
                     override fun unknown(json: JsonValue?) = 0
                 }
@@ -676,11 +678,11 @@ private constructor(
             return other is Options &&
                 accountCollectionFlowCreateRequest == other.accountCollectionFlowCreateRequest &&
                 paymentFlowCreateRequest == other.paymentFlowCreateRequest &&
-                type == other.type
+                unionMember2 == other.unionMember2
         }
 
         override fun hashCode(): Int =
-            Objects.hash(accountCollectionFlowCreateRequest, paymentFlowCreateRequest, type)
+            Objects.hash(accountCollectionFlowCreateRequest, paymentFlowCreateRequest, unionMember2)
 
         override fun toString(): String =
             when {
@@ -688,7 +690,7 @@ private constructor(
                     "Options{accountCollectionFlowCreateRequest=$accountCollectionFlowCreateRequest}"
                 paymentFlowCreateRequest != null ->
                     "Options{paymentFlowCreateRequest=$paymentFlowCreateRequest}"
-                type != null -> "Options{type=$type}"
+                unionMember2 != null -> "Options{unionMember2=$unionMember2}"
                 _json != null -> "Options{_unknown=$_json}"
                 else -> throw IllegalStateException("Invalid Options")
             }
@@ -702,7 +704,7 @@ private constructor(
             fun ofPaymentFlowCreateRequest(paymentFlowCreateRequest: PaymentFlowCreateRequest) =
                 Options(paymentFlowCreateRequest = paymentFlowCreateRequest)
 
-            fun ofType(type: Type) = Options(type = type)
+            fun ofUnionMember2(unionMember2: UnionMember2) = Options(unionMember2 = unionMember2)
         }
 
         /**
@@ -716,7 +718,7 @@ private constructor(
 
             fun visitPaymentFlowCreateRequest(paymentFlowCreateRequest: PaymentFlowCreateRequest): T
 
-            fun visitType(type: Type): T
+            fun visitUnionMember2(unionMember2: UnionMember2): T
 
             /**
              * Maps an unknown variant of [Options] to a value of type [T].
@@ -750,8 +752,8 @@ private constructor(
                             tryDeserialize(node, jacksonTypeRef<PaymentFlowCreateRequest>())?.let {
                                 Options(paymentFlowCreateRequest = it, _json = json)
                             },
-                            tryDeserialize(node, jacksonTypeRef<Type>())?.let {
-                                Options(type = it, _json = json)
+                            tryDeserialize(node, jacksonTypeRef<UnionMember2>())?.let {
+                                Options(unionMember2 = it, _json = json)
                             },
                         )
                         .filterNotNull()
@@ -782,7 +784,7 @@ private constructor(
                         generator.writeObject(value.accountCollectionFlowCreateRequest)
                     value.paymentFlowCreateRequest != null ->
                         generator.writeObject(value.paymentFlowCreateRequest)
-                    value.type != null -> generator.writeObject(value.type)
+                    value.unionMember2 != null -> generator.writeObject(value.unionMember2)
                     value._json != null -> generator.writeObject(value._json)
                     else -> throw IllegalStateException("Invalid Options")
                 }
@@ -1904,31 +1906,54 @@ private constructor(
                 "PaymentFlowCreateRequest{amount=$amount, counterpartyId=$counterpartyId, currency=$currency, direction=$direction, originatingAccountId=$originatingAccountId, dueDate=$dueDate, additionalProperties=$additionalProperties}"
         }
 
-        class Type
+        class UnionMember2
         @JsonCreator(mode = JsonCreator.Mode.DISABLED)
         private constructor(
-            private val type: JsonField<InnerType>,
+            private val type: JsonField<Type>,
+            private val returnUrl: JsonField<String>,
             private val additionalProperties: MutableMap<String, JsonValue>,
         ) {
 
             @JsonCreator
             private constructor(
-                @JsonProperty("type") @ExcludeMissing type: JsonField<InnerType> = JsonMissing.of()
-            ) : this(type, mutableMapOf())
+                @JsonProperty("type") @ExcludeMissing type: JsonField<Type> = JsonMissing.of(),
+                @JsonProperty("return_url")
+                @ExcludeMissing
+                returnUrl: JsonField<String> = JsonMissing.of(),
+            ) : this(type, returnUrl, mutableMapOf())
 
             /**
              * @throws ModernTreasuryInvalidDataException if the JSON field has an unexpected type
              *   or is unexpectedly missing or null (e.g. if the server responded with an unexpected
              *   value).
              */
-            fun type(): InnerType = type.getRequired("type")
+            fun type(): Type = type.getRequired("type")
+
+            /**
+             * The URL you want your customer redirected to upon completing the flow. This must be a
+             * valid HTTPS URL if set.
+             *
+             * @throws ModernTreasuryInvalidDataException if the JSON field has an unexpected type
+             *   (e.g. if the server responded with an unexpected value).
+             */
+            fun returnUrl(): String? = returnUrl.getNullable("return_url")
 
             /**
              * Returns the raw JSON value of [type].
              *
              * Unlike [type], this method doesn't throw if the JSON field has an unexpected type.
              */
-            @JsonProperty("type") @ExcludeMissing fun _type(): JsonField<InnerType> = type
+            @JsonProperty("type") @ExcludeMissing fun _type(): JsonField<Type> = type
+
+            /**
+             * Returns the raw JSON value of [returnUrl].
+             *
+             * Unlike [returnUrl], this method doesn't throw if the JSON field has an unexpected
+             * type.
+             */
+            @JsonProperty("return_url")
+            @ExcludeMissing
+            fun _returnUrl(): JsonField<String> = returnUrl
 
             @JsonAnySetter
             private fun putAdditionalProperty(key: String, value: JsonValue) {
@@ -1945,7 +1970,7 @@ private constructor(
             companion object {
 
                 /**
-                 * Returns a mutable builder for constructing an instance of [Type].
+                 * Returns a mutable builder for constructing an instance of [UnionMember2].
                  *
                  * The following fields are required:
                  * ```kotlin
@@ -1955,27 +1980,44 @@ private constructor(
                 fun builder() = Builder()
             }
 
-            /** A builder for [Type]. */
+            /** A builder for [UnionMember2]. */
             class Builder internal constructor() {
 
-                private var type: JsonField<InnerType>? = null
+                private var type: JsonField<Type>? = null
+                private var returnUrl: JsonField<String> = JsonMissing.of()
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
-                internal fun from(type: Type) = apply {
-                    this.type = type.type
-                    additionalProperties = type.additionalProperties.toMutableMap()
+                internal fun from(unionMember2: UnionMember2) = apply {
+                    type = unionMember2.type
+                    returnUrl = unionMember2.returnUrl
+                    additionalProperties = unionMember2.additionalProperties.toMutableMap()
                 }
 
-                fun type(type: InnerType) = type(JsonField.of(type))
+                fun type(type: Type) = type(JsonField.of(type))
 
                 /**
                  * Sets [Builder.type] to an arbitrary JSON value.
                  *
-                 * You should usually call [Builder.type] with a well-typed [InnerType] value
+                 * You should usually call [Builder.type] with a well-typed [Type] value instead.
+                 * This method is primarily for setting the field to an undocumented or not yet
+                 * supported value.
+                 */
+                fun type(type: JsonField<Type>) = apply { this.type = type }
+
+                /**
+                 * The URL you want your customer redirected to upon completing the flow. This must
+                 * be a valid HTTPS URL if set.
+                 */
+                fun returnUrl(returnUrl: String) = returnUrl(JsonField.of(returnUrl))
+
+                /**
+                 * Sets [Builder.returnUrl] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.returnUrl] with a well-typed [String] value
                  * instead. This method is primarily for setting the field to an undocumented or not
                  * yet supported value.
                  */
-                fun type(type: JsonField<InnerType>) = apply { this.type = type }
+                fun returnUrl(returnUrl: JsonField<String>) = apply { this.returnUrl = returnUrl }
 
                 fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                     this.additionalProperties.clear()
@@ -2000,7 +2042,7 @@ private constructor(
                 }
 
                 /**
-                 * Returns an immutable instance of [Type].
+                 * Returns an immutable instance of [UnionMember2].
                  *
                  * Further updates to this [Builder] will not mutate the returned instance.
                  *
@@ -2011,8 +2053,12 @@ private constructor(
                  *
                  * @throws IllegalStateException if any required field is unset.
                  */
-                fun build(): Type =
-                    Type(checkRequired("type", type), additionalProperties.toMutableMap())
+                fun build(): UnionMember2 =
+                    UnionMember2(
+                        checkRequired("type", type),
+                        returnUrl,
+                        additionalProperties.toMutableMap(),
+                    )
             }
 
             private var validated: Boolean = false
@@ -2027,12 +2073,13 @@ private constructor(
              * @throws ModernTreasuryInvalidDataException if any value type in this object doesn't
              *   match its expected type.
              */
-            fun validate(): Type = apply {
+            fun validate(): UnionMember2 = apply {
                 if (validated) {
                     return@apply
                 }
 
                 type().validate()
+                returnUrl()
                 validated = true
             }
 
@@ -2050,9 +2097,10 @@ private constructor(
              *
              * Used for best match union deserialization.
              */
-            internal fun validity(): Int = (type.asKnown()?.validity() ?: 0)
+            internal fun validity(): Int =
+                (type.asKnown()?.validity() ?: 0) + (if (returnUrl.asKnown() == null) 0 else 1)
 
-            class InnerType @JsonCreator private constructor(private val value: JsonField<String>) :
+            class Type @JsonCreator private constructor(private val value: JsonField<String>) :
                 Enum {
 
                 /**
@@ -2069,18 +2117,21 @@ private constructor(
 
                     val INDIVIDUAL = of("individual")
 
-                    fun of(value: String) = InnerType(JsonField.of(value))
+                    val BUSINESS = of("business")
+
+                    fun of(value: String) = Type(JsonField.of(value))
                 }
 
-                /** An enum containing [InnerType]'s known values. */
+                /** An enum containing [Type]'s known values. */
                 enum class Known {
-                    INDIVIDUAL
+                    INDIVIDUAL,
+                    BUSINESS,
                 }
 
                 /**
-                 * An enum containing [InnerType]'s known values, as well as an [_UNKNOWN] member.
+                 * An enum containing [Type]'s known values, as well as an [_UNKNOWN] member.
                  *
-                 * An instance of [InnerType] can contain an unknown value in a couple of cases:
+                 * An instance of [Type] can contain an unknown value in a couple of cases:
                  * - It was deserialized from data that doesn't match any known member. For example,
                  *   if the SDK is on an older version than the API, then the API may respond with
                  *   new members that the SDK is unaware of.
@@ -2088,9 +2139,9 @@ private constructor(
                  */
                 enum class Value {
                     INDIVIDUAL,
+                    BUSINESS,
                     /**
-                     * An enum member indicating that [InnerType] was instantiated with an unknown
-                     * value.
+                     * An enum member indicating that [Type] was instantiated with an unknown value.
                      */
                     _UNKNOWN,
                 }
@@ -2105,6 +2156,7 @@ private constructor(
                 fun value(): Value =
                     when (this) {
                         INDIVIDUAL -> Value.INDIVIDUAL
+                        BUSINESS -> Value.BUSINESS
                         else -> Value._UNKNOWN
                     }
 
@@ -2120,8 +2172,8 @@ private constructor(
                 fun known(): Known =
                     when (this) {
                         INDIVIDUAL -> Known.INDIVIDUAL
-                        else ->
-                            throw ModernTreasuryInvalidDataException("Unknown InnerType: $value")
+                        BUSINESS -> Known.BUSINESS
+                        else -> throw ModernTreasuryInvalidDataException("Unknown Type: $value")
                     }
 
                 /**
@@ -2149,7 +2201,7 @@ private constructor(
                  * @throws ModernTreasuryInvalidDataException if any value type in this object
                  *   doesn't match its expected type.
                  */
-                fun validate(): InnerType = apply {
+                fun validate(): Type = apply {
                     if (validated) {
                         return@apply
                     }
@@ -2179,7 +2231,7 @@ private constructor(
                         return true
                     }
 
-                    return other is InnerType && value == other.value
+                    return other is Type && value == other.value
                 }
 
                 override fun hashCode() = value.hashCode()
@@ -2192,16 +2244,20 @@ private constructor(
                     return true
                 }
 
-                return other is Type &&
+                return other is UnionMember2 &&
                     type == other.type &&
+                    returnUrl == other.returnUrl &&
                     additionalProperties == other.additionalProperties
             }
 
-            private val hashCode: Int by lazy { Objects.hash(type, additionalProperties) }
+            private val hashCode: Int by lazy {
+                Objects.hash(type, returnUrl, additionalProperties)
+            }
 
             override fun hashCode(): Int = hashCode
 
-            override fun toString() = "Type{type=$type, additionalProperties=$additionalProperties}"
+            override fun toString() =
+                "UnionMember2{type=$type, returnUrl=$returnUrl, additionalProperties=$additionalProperties}"
         }
     }
 
