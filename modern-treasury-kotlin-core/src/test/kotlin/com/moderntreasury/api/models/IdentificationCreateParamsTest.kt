@@ -17,7 +17,7 @@ internal class IdentificationCreateParamsTest {
             .addDocument(
                 IdentificationCreateParams.Document.builder()
                     .documentType(
-                        IdentificationCreateParams.Document.DocumentType.ARTICLES_OF_INCORPORATION
+                        IdentificationCreateParams.Document.DocumentType.AGENT_AUTHORIZATION_LETTER
                     )
                     .fileData("file_data")
                     .filename("filename")
@@ -40,7 +40,7 @@ internal class IdentificationCreateParamsTest {
                     IdentificationCreateParams.Document.builder()
                         .documentType(
                             IdentificationCreateParams.Document.DocumentType
-                                .ARTICLES_OF_INCORPORATION
+                                .AGENT_AUTHORIZATION_LETTER
                         )
                         .fileData("file_data")
                         .filename("filename")
@@ -60,7 +60,7 @@ internal class IdentificationCreateParamsTest {
             .containsExactly(
                 IdentificationCreateParams.Document.builder()
                     .documentType(
-                        IdentificationCreateParams.Document.DocumentType.ARTICLES_OF_INCORPORATION
+                        IdentificationCreateParams.Document.DocumentType.AGENT_AUTHORIZATION_LETTER
                     )
                     .fileData("file_data")
                     .filename("filename")
