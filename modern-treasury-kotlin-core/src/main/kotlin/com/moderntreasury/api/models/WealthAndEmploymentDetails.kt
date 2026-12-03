@@ -1561,8 +1561,6 @@ private constructor(
 
             val MANUFACTURING = of("manufacturing")
 
-            val OTHER = of("other")
-
             val SALES = of("sales")
 
             val SCIENCE_ENGINEERING = of("science_engineering")
@@ -1582,7 +1580,6 @@ private constructor(
             HEALTHCARE,
             LEGAL_SERVICES,
             MANUFACTURING,
-            OTHER,
             SALES,
             SCIENCE_ENGINEERING,
             TECHNOLOGY,
@@ -1606,7 +1603,6 @@ private constructor(
             HEALTHCARE,
             LEGAL_SERVICES,
             MANUFACTURING,
-            OTHER,
             SALES,
             SCIENCE_ENGINEERING,
             TECHNOLOGY,
@@ -1633,7 +1629,6 @@ private constructor(
                 HEALTHCARE -> Value.HEALTHCARE
                 LEGAL_SERVICES -> Value.LEGAL_SERVICES
                 MANUFACTURING -> Value.MANUFACTURING
-                OTHER -> Value.OTHER
                 SALES -> Value.SALES
                 SCIENCE_ENGINEERING -> Value.SCIENCE_ENGINEERING
                 TECHNOLOGY -> Value.TECHNOLOGY
@@ -1659,7 +1654,6 @@ private constructor(
                 HEALTHCARE -> Known.HEALTHCARE
                 LEGAL_SERVICES -> Known.LEGAL_SERVICES
                 MANUFACTURING -> Known.MANUFACTURING
-                OTHER -> Known.OTHER
                 SALES -> Known.SALES
                 SCIENCE_ENGINEERING -> Known.SCIENCE_ENGINEERING
                 TECHNOLOGY -> Known.TECHNOLOGY
