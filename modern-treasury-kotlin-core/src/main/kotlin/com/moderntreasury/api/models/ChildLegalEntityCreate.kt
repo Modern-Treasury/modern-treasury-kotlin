@@ -2433,6 +2433,8 @@ private constructor(
 
             companion object {
 
+                val AGENT_AUTHORIZATION_LETTER = of("agent_authorization_letter")
+
                 val ARTICLES_OF_INCORPORATION = of("articles_of_incorporation")
 
                 val CERTIFICATE_OF_GOOD_STANDING = of("certificate_of_good_standing")
@@ -2445,6 +2447,8 @@ private constructor(
 
                 val IDENTIFICATION_FRONT = of("identification_front")
 
+                val LETTER_OF_ADMINISTRATION = of("letter_of_administration")
+
                 val PROOF_OF_ADDRESS = of("proof_of_address")
 
                 fun of(value: String) = DocumentType(JsonField.of(value))
@@ -2452,12 +2456,14 @@ private constructor(
 
             /** An enum containing [DocumentType]'s known values. */
             enum class Known {
+                AGENT_AUTHORIZATION_LETTER,
                 ARTICLES_OF_INCORPORATION,
                 CERTIFICATE_OF_GOOD_STANDING,
                 EIN_LETTER,
                 GENERIC,
                 IDENTIFICATION_BACK,
                 IDENTIFICATION_FRONT,
+                LETTER_OF_ADMINISTRATION,
                 PROOF_OF_ADDRESS,
             }
 
@@ -2471,12 +2477,14 @@ private constructor(
              * - It was constructed with an arbitrary value using the [of] method.
              */
             enum class Value {
+                AGENT_AUTHORIZATION_LETTER,
                 ARTICLES_OF_INCORPORATION,
                 CERTIFICATE_OF_GOOD_STANDING,
                 EIN_LETTER,
                 GENERIC,
                 IDENTIFICATION_BACK,
                 IDENTIFICATION_FRONT,
+                LETTER_OF_ADMINISTRATION,
                 PROOF_OF_ADDRESS,
                 /**
                  * An enum member indicating that [DocumentType] was instantiated with an unknown
@@ -2494,12 +2502,14 @@ private constructor(
              */
             fun value(): Value =
                 when (this) {
+                    AGENT_AUTHORIZATION_LETTER -> Value.AGENT_AUTHORIZATION_LETTER
                     ARTICLES_OF_INCORPORATION -> Value.ARTICLES_OF_INCORPORATION
                     CERTIFICATE_OF_GOOD_STANDING -> Value.CERTIFICATE_OF_GOOD_STANDING
                     EIN_LETTER -> Value.EIN_LETTER
                     GENERIC -> Value.GENERIC
                     IDENTIFICATION_BACK -> Value.IDENTIFICATION_BACK
                     IDENTIFICATION_FRONT -> Value.IDENTIFICATION_FRONT
+                    LETTER_OF_ADMINISTRATION -> Value.LETTER_OF_ADMINISTRATION
                     PROOF_OF_ADDRESS -> Value.PROOF_OF_ADDRESS
                     else -> Value._UNKNOWN
                 }
@@ -2515,12 +2525,14 @@ private constructor(
              */
             fun known(): Known =
                 when (this) {
+                    AGENT_AUTHORIZATION_LETTER -> Known.AGENT_AUTHORIZATION_LETTER
                     ARTICLES_OF_INCORPORATION -> Known.ARTICLES_OF_INCORPORATION
                     CERTIFICATE_OF_GOOD_STANDING -> Known.CERTIFICATE_OF_GOOD_STANDING
                     EIN_LETTER -> Known.EIN_LETTER
                     GENERIC -> Known.GENERIC
                     IDENTIFICATION_BACK -> Known.IDENTIFICATION_BACK
                     IDENTIFICATION_FRONT -> Known.IDENTIFICATION_FRONT
+                    LETTER_OF_ADMINISTRATION -> Known.LETTER_OF_ADMINISTRATION
                     PROOF_OF_ADDRESS -> Known.PROOF_OF_ADDRESS
                     else -> throw ModernTreasuryInvalidDataException("Unknown DocumentType: $value")
                 }
@@ -2767,6 +2779,10 @@ private constructor(
 
             val CORPORATION = of("corporation")
 
+            val ESTATE = of("estate")
+
+            val GOVERNMENT_ENTITY = of("government_entity")
+
             val LLC = of("llc")
 
             val NON_PROFIT = of("non_profit")
@@ -2783,6 +2799,8 @@ private constructor(
         /** An enum containing [LegalStructure]'s known values. */
         enum class Known {
             CORPORATION,
+            ESTATE,
+            GOVERNMENT_ENTITY,
             LLC,
             NON_PROFIT,
             PARTNERSHIP,
@@ -2801,6 +2819,8 @@ private constructor(
          */
         enum class Value {
             CORPORATION,
+            ESTATE,
+            GOVERNMENT_ENTITY,
             LLC,
             NON_PROFIT,
             PARTNERSHIP,
@@ -2823,6 +2843,8 @@ private constructor(
         fun value(): Value =
             when (this) {
                 CORPORATION -> Value.CORPORATION
+                ESTATE -> Value.ESTATE
+                GOVERNMENT_ENTITY -> Value.GOVERNMENT_ENTITY
                 LLC -> Value.LLC
                 NON_PROFIT -> Value.NON_PROFIT
                 PARTNERSHIP -> Value.PARTNERSHIP
@@ -2843,6 +2865,8 @@ private constructor(
         fun known(): Known =
             when (this) {
                 CORPORATION -> Known.CORPORATION
+                ESTATE -> Known.ESTATE
+                GOVERNMENT_ENTITY -> Known.GOVERNMENT_ENTITY
                 LLC -> Known.LLC
                 NON_PROFIT -> Known.NON_PROFIT
                 PARTNERSHIP -> Known.PARTNERSHIP
