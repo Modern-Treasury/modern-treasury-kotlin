@@ -552,6 +552,8 @@ private constructor(
             val CITIBANK_WORLDLINK_CLEARING_SYSTEM_REFERENCE_NUMBER =
                 of("citibank_worldlink_clearing_system_reference_number")
 
+            val CITIBANK_WORLDLINK_FNDREF = of("citibank_worldlink_fndref")
+
             val COLUMN_FX_QUOTE_ID = of("column_fx_quote_id")
 
             val COLUMN_REVERSAL_PAIR_TRANSFER_ID = of("column_reversal_pair_transfer_id")
@@ -731,6 +733,7 @@ private constructor(
             CHIPS_UID,
             CITIBANK_REFERENCE_NUMBER,
             CITIBANK_WORLDLINK_CLEARING_SYSTEM_REFERENCE_NUMBER,
+            CITIBANK_WORLDLINK_FNDREF,
             COLUMN_FX_QUOTE_ID,
             COLUMN_REVERSAL_PAIR_TRANSFER_ID,
             COLUMN_TRANSFER_ID,
@@ -837,6 +840,7 @@ private constructor(
             CHIPS_UID,
             CITIBANK_REFERENCE_NUMBER,
             CITIBANK_WORLDLINK_CLEARING_SYSTEM_REFERENCE_NUMBER,
+            CITIBANK_WORLDLINK_FNDREF,
             COLUMN_FX_QUOTE_ID,
             COLUMN_REVERSAL_PAIR_TRANSFER_ID,
             COLUMN_TRANSFER_ID,
@@ -949,6 +953,7 @@ private constructor(
                 CITIBANK_REFERENCE_NUMBER -> Value.CITIBANK_REFERENCE_NUMBER
                 CITIBANK_WORLDLINK_CLEARING_SYSTEM_REFERENCE_NUMBER ->
                     Value.CITIBANK_WORLDLINK_CLEARING_SYSTEM_REFERENCE_NUMBER
+                CITIBANK_WORLDLINK_FNDREF -> Value.CITIBANK_WORLDLINK_FNDREF
                 COLUMN_FX_QUOTE_ID -> Value.COLUMN_FX_QUOTE_ID
                 COLUMN_REVERSAL_PAIR_TRANSFER_ID -> Value.COLUMN_REVERSAL_PAIR_TRANSFER_ID
                 COLUMN_TRANSFER_ID -> Value.COLUMN_TRANSFER_ID
@@ -1061,6 +1066,7 @@ private constructor(
                 CITIBANK_REFERENCE_NUMBER -> Known.CITIBANK_REFERENCE_NUMBER
                 CITIBANK_WORLDLINK_CLEARING_SYSTEM_REFERENCE_NUMBER ->
                     Known.CITIBANK_WORLDLINK_CLEARING_SYSTEM_REFERENCE_NUMBER
+                CITIBANK_WORLDLINK_FNDREF -> Known.CITIBANK_WORLDLINK_FNDREF
                 COLUMN_FX_QUOTE_ID -> Known.COLUMN_FX_QUOTE_ID
                 COLUMN_REVERSAL_PAIR_TRANSFER_ID -> Known.COLUMN_REVERSAL_PAIR_TRANSFER_ID
                 COLUMN_TRANSFER_ID -> Known.COLUMN_TRANSFER_ID
