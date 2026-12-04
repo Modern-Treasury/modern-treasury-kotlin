@@ -33,7 +33,7 @@ internal class IdentificationServiceTest {
                         IdentificationCreateParams.Document.builder()
                             .documentType(
                                 IdentificationCreateParams.Document.DocumentType
-                                    .ARTICLES_OF_INCORPORATION
+                                    .AGENT_AUTHORIZATION_LETTER
                             )
                             .fileData("file_data")
                             .filename("filename")
