@@ -552,6 +552,8 @@ private constructor(
             val CITIBANK_WORLDLINK_CLEARING_SYSTEM_REFERENCE_NUMBER =
                 of("citibank_worldlink_clearing_system_reference_number")
 
+            val CITIBANK_WORLDLINK_FNDREF = of("citibank_worldlink_fndref")
+
             val COLUMN_FX_QUOTE_ID = of("column_fx_quote_id")
 
             val COLUMN_REVERSAL_PAIR_TRANSFER_ID = of("column_reversal_pair_transfer_id")
@@ -731,6 +733,7 @@ private constructor(
             CHIPS_UID,
             CITIBANK_REFERENCE_NUMBER,
             CITIBANK_WORLDLINK_CLEARING_SYSTEM_REFERENCE_NUMBER,
+            CITIBANK_WORLDLINK_FNDREF,
             COLUMN_FX_QUOTE_ID,
             COLUMN_REVERSAL_PAIR_TRANSFER_ID,
             COLUMN_TRANSFER_ID,
@@ -837,6 +840,7 @@ private constructor(
             CHIPS_UID,
             CITIBANK_REFERENCE_NUMBER,
             CITIBANK_WORLDLINK_CLEARING_SYSTEM_REFERENCE_NUMBER,
+            CITIBANK_WORLDLINK_FNDREF,
             COLUMN_FX_QUOTE_ID,
             COLUMN_REVERSAL_PAIR_TRANSFER_ID,
             COLUMN_TRANSFER_ID,
@@ -949,6 +953,7 @@ private constructor(
                 CITIBANK_REFERENCE_NUMBER -> Value.CITIBANK_REFERENCE_NUMBER
                 CITIBANK_WORLDLINK_CLEARING_SYSTEM_REFERENCE_NUMBER ->
                     Value.CITIBANK_WORLDLINK_CLEARING_SYSTEM_REFERENCE_NUMBER
+                CITIBANK_WORLDLINK_FNDREF -> Value.CITIBANK_WORLDLINK_FNDREF
                 COLUMN_FX_QUOTE_ID -> Value.COLUMN_FX_QUOTE_ID
                 COLUMN_REVERSAL_PAIR_TRANSFER_ID -> Value.COLUMN_REVERSAL_PAIR_TRANSFER_ID
                 COLUMN_TRANSFER_ID -> Value.COLUMN_TRANSFER_ID
@@ -1061,6 +1066,7 @@ private constructor(
                 CITIBANK_REFERENCE_NUMBER -> Known.CITIBANK_REFERENCE_NUMBER
                 CITIBANK_WORLDLINK_CLEARING_SYSTEM_REFERENCE_NUMBER ->
                     Known.CITIBANK_WORLDLINK_CLEARING_SYSTEM_REFERENCE_NUMBER
+                CITIBANK_WORLDLINK_FNDREF -> Known.CITIBANK_WORLDLINK_FNDREF
                 COLUMN_FX_QUOTE_ID -> Known.COLUMN_FX_QUOTE_ID
                 COLUMN_REVERSAL_PAIR_TRANSFER_ID -> Known.COLUMN_REVERSAL_PAIR_TRANSFER_ID
                 COLUMN_TRANSFER_ID -> Known.COLUMN_TRANSFER_ID
@@ -1235,6 +1241,8 @@ private constructor(
 
             val TRANSACTION = of("transaction")
 
+            val PAYMENT_REQUEST = of("payment_request")
+
             fun of(value: String) = ReferenceableType(JsonField.of(value))
         }
 
@@ -1245,6 +1253,7 @@ private constructor(
             RETURN,
             INCOMING_PAYMENT_DETAIL,
             TRANSACTION,
+            PAYMENT_REQUEST,
         }
 
         /**
@@ -1262,6 +1271,7 @@ private constructor(
             RETURN,
             INCOMING_PAYMENT_DETAIL,
             TRANSACTION,
+            PAYMENT_REQUEST,
             /**
              * An enum member indicating that [ReferenceableType] was instantiated with an unknown
              * value.
@@ -1283,6 +1293,7 @@ private constructor(
                 RETURN -> Value.RETURN
                 INCOMING_PAYMENT_DETAIL -> Value.INCOMING_PAYMENT_DETAIL
                 TRANSACTION -> Value.TRANSACTION
+                PAYMENT_REQUEST -> Value.PAYMENT_REQUEST
                 else -> Value._UNKNOWN
             }
 
@@ -1302,6 +1313,7 @@ private constructor(
                 RETURN -> Known.RETURN
                 INCOMING_PAYMENT_DETAIL -> Known.INCOMING_PAYMENT_DETAIL
                 TRANSACTION -> Known.TRANSACTION
+                PAYMENT_REQUEST -> Known.PAYMENT_REQUEST
                 else ->
                     throw ModernTreasuryInvalidDataException("Unknown ReferenceableType: $value")
             }

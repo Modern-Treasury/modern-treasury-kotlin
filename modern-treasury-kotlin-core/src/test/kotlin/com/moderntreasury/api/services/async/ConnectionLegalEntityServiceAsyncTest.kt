@@ -84,7 +84,7 @@ internal class ConnectionLegalEntityServiceAsyncTest {
                                     .documentType(
                                         ConnectionLegalEntityCreateParams.LegalEntity.Document
                                             .DocumentType
-                                            .ARTICLES_OF_INCORPORATION
+                                            .AGENT_AUTHORIZATION_LETTER
                                     )
                                     .fileData("file_data")
                                     .filename("filename")
@@ -103,7 +103,7 @@ internal class ConnectionLegalEntityServiceAsyncTest {
                                         IdentificationCreateRequest.Document.builder()
                                             .documentType(
                                                 IdentificationCreateRequest.Document.DocumentType
-                                                    .ARTICLES_OF_INCORPORATION
+                                                    .AGENT_AUTHORIZATION_LETTER
                                             )
                                             .fileData("file_data")
                                             .filename("filename")
@@ -195,7 +195,7 @@ internal class ConnectionLegalEntityServiceAsyncTest {
                                                 ChildLegalEntityCreate.Document.builder()
                                                     .documentType(
                                                         ChildLegalEntityCreate.Document.DocumentType
-                                                            .ARTICLES_OF_INCORPORATION
+                                                            .AGENT_AUTHORIZATION_LETTER
                                                     )
                                                     .fileData("file_data")
                                                     .filename("filename")
@@ -218,7 +218,7 @@ internal class ConnectionLegalEntityServiceAsyncTest {
                                                             .documentType(
                                                                 IdentificationCreateRequest.Document
                                                                     .DocumentType
-                                                                    .ARTICLES_OF_INCORPORATION
+                                                                    .AGENT_AUTHORIZATION_LETTER
                                                             )
                                                             .fileData("file_data")
                                                             .filename("filename")
